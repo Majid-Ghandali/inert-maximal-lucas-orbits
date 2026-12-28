@@ -1,0 +1,915 @@
+\documentclass[11pt, reqno]{amsart}
+\usepackage{amsmath, amssymb, amsthm, booktabs, array, placeins}
+\usepackage[margin=1in]{geometry}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\title[Multiplicity Distribution of Inert-Maximal Lucas Orbits]{Exact Multiplicity Distribution of Modular Lucas Orbits\\
+in the Inert-Maximal Regime: Elliptic Curve Traces,\\
+Multi-Shell Reciprocity, and Fluctuation Laws}
+
+\author{Majid Ghandali}
+\address{Independent Researcher, Tehran, Iran}
+\email{majid.ghandali@gmail.com}
+\thanks{ORCID: 0009-0001-1097-1770}
+
+\subjclass[2020]{11B39, 11T24, 11L40, 11G20, 11G05, 37P25}
+\keywords{Lucas sequences modulo primes, Fibonacci orbits, fiber multiplicity, Jacobsthal character sums, elliptic curve Frobenius traces, Sato--Tate distribution, inversion reciprocity}
+
+\begin{document}
+
+\begin{abstract}
+We determine the exact residue multiplicity distribution of modular Lucas sequences $u_0 = 0$, $u_1 = 1$, $u_{n+1} = P u_n - Q u_{n-1} \pmod{q}$ ($q > 2$ prime, $P, Q \in \mathbb{F}_q^{\times}$) in the inert-maximal multi-shell regime, where $\Delta = P^2 - 4Q$ is a quadratic non-residue modulo $q$ and the characteristic root $\alpha_{P,Q} = (P + \sqrt{\Delta})/2 \in \mathbb{F}_{q^2}^{\times}$ attains maximal multiplicative order $d(q+1)$ ($d := \operatorname{ord}_{\mathbb{F}_q^{\times}}(Q)$). Exhaustion of the $d$ disjoint norm shells yields the pointwise fiber multiplicity identity $m_{q,P,Q}(y) = d + \sum_{r=0}^{d-1} \chi_q(\Delta y^2 + 4Q^r)$, providing an entry point to centered moment calculations and reducing every second-moment cross-term to the Frobenius trace of a Legendre-type elliptic curve $\mathcal{L}_{Q^{s-r}} : w^2 = x(x+1)(x + Q^{s-r})$.
+
+In the square-shell regime $\chi_q(Q) = +1$, pointwise inversion reciprocity $m(y) + m(4/(\Delta y)) = 2d$ ($y \neq 0$) gives $N_{2d} = N_0 + 1$ and $N_j = N_{2d-j}$ for $1 \le j \le 2d - 1$, where $N_j := \#\{y \in \mathbb{F}_q : m(y) = j\}$, while a free subgroup action on $\mathbb{F}_q^{\times}$ of order $2d$ gives $2d \mid N_j$ for $0 \le j < 2d$. Combining these symmetries with elliptic-curve character sums resolves three regimes in closed form: (i) for $\operatorname{ord}_{\mathbb{F}_q^{\times}}(Q) = 3$ ($q \equiv 1 \pmod{3}$), all three cross-terms collapse to the fixed non-CM elliptic curve $E^{(3)} : w^2 = x^3 - x^2 + x$ (conductor~$24$), determining the full vector $(N_0, \dots, N_6)$ and the complete-image primes $q \in \{7, 13, 19\}$; (ii) for four square shells ($d = 4$, $q \equiv 1 \pmod{8}$), pairing the pairwise shell correlation sum with a single four-shell correlation resolves $(N_0, \dots, N_8)$ and the complete-image primes $q \in \{17, 41, 73\}$ directly without expanding the full fourth moment, via $E_1 : w^2 = x^3 - x$, $E^{(4)} : w^2 = u^3 + 2u^2 + 2u$, and $G : w^2 = t^5 - t$ (whose trace reduces on $q \equiv 1 \pmod{8}$ to $E_2 : w^2 = u^3 + 4u^2 + 2u$); and (iii) for $Q = -1$ ($d = 2$), quartic folding onto the Gauss CM curve $E_1$ unifies the known linear formulas for $q \equiv 3 \pmod{4}$ and evaluates the common ordinary-branch stratum vector $(N_0, N_2, N_4)$ and $|\operatorname{Im}\Phi_P| = (3q + 3 - a_q(E_1))/4$ for $q \equiv 1 \pmod{4}$, collapsing Somer's $O(q)$-wide bounds. Finally, identifying normalized orbit-image fluctuations with normalized Frobenius traces and applying Hecke's equidistribution theorem and the symmetric-power functoriality of Newton and Thorne yields an unconditional qualitative contrast between the $d = 2$ (CM Dirac--arcsine) and $d = 3$ (Sato--Tate semicircle on $q \equiv 1 \pmod{3}$) families.
+\end{abstract}
+
+\maketitle
+
+\section{Algebraic Framework and Rank--Scalar Decomposition}
+
+\subsection{Background, Motivation, and Scope}
+The frequency distribution of residues in a full period of a second-order linear recurrence modulo a prime $q$ is a classical theme in elementary and analytic number theory, motivated in part by pseudorandomness and equidistribution tests for linear recurring sequences over finite fields. For a general second-order linear recurrence modulo $q$ of period $\pi$ and restricted period $\rho$, the exponential-sum discrepancy estimate recorded in~\cite[Theorem~2]{Somer1990} (arising from the general framework of Niederreiter~\cite{Niederreiter1976}) controls the deviation of residue frequencies from $\pi/q$ only up to an error of order $O\bigl(q(\pi/\rho)^{1/2}\bigr)$. In the inert-maximal short-period regime studied here, where the characteristic root $\alpha \in \mathbb{F}_{q^2}^{\times}$ attains maximal order $\pi = d(q+1)$ (with $d := \operatorname{ord}_{\mathbb{F}_q^{\times}}(Q)$), writing $q - 1 = dk$ and applying Binet's formula gives
+\[
+  \rho
+  = \operatorname{ord}_{\mathbb{F}_{q^2}^{\times}}(\alpha / \alpha^q)
+  = \frac{d(q+1)}{\gcd\bigl(d(q+1),\, q - 1\bigr)}
+  = \frac{q + 1}{\gcd(2, k)},
+\]
+since $\gcd(d(q+1), dk) = d\gcd(dk + 2, k) = d\gcd(2, k)$, and consequently $\pi / \rho = d\gcd(2, k) \le 2d$. Thus, for fixed $d$, the generic discrepancy estimate is $O_d(q)$ and does not provide an $o(q)$ error term; determining the exact residue multiplicity spectrum and image cardinality therefore requires arithmetic methods beyond generic exponential-sum bounds.
+
+We emphasize at the outset that folding a quartic Legendre character sum onto the Frobenius trace of a fixed elliptic curve is a classical arithmetic device (cf.\ the systematic treatment of Jacobsthal sums over $\mathbb{F}_p$ in~\cite[Chapter~6]{BerndtEvansWilliams1998}, and the reduction of certain quartic Legendre sums to Frobenius traces of CM elliptic curves in~\cite[pp.~291--299]{Williams1979}); the novelty of the present paper lies in its exact specialization to the fiber-multiplicity spectrum of modular Lucas orbits and in the resulting closed-form classifications and asymptotic fluctuation laws.
+
+In the standard convention $u_{n+1} = P u_n - Q u_{n-1}$, consider the $Q = -1$ Lucas sequences of the first kind $u(P, -1)$ defined by
+\begin{equation}\label{eq:lucas_def}
+  u_0 = 0, \qquad u_1 = 1, \qquad u_{n+1} = P u_n + u_{n-1} \pmod{q}
+\end{equation}
+(denoted $u(P, -1)$ in the matching convention $w_{n+2} = a w_{n+1} - b w_n$ of~\cite{SomerKrizek2015}, and $u(P, 1)$ in the opposite convention $w_{n+2} = a w_{n+1} + b w_n$ of~\cite{Somer1980, Somer1990, Somer1991, Somer1996, SomerKrizek2016, SomerKrizek2024}, where $b = -Q$; see Appendix~\ref{app:conventions} for a sign-convention dictionary and a theorem-by-theorem literature comparison (Tables~\ref{tab:conventions} and~\ref{tab:literature_comparison})). Somer~\cite{Somer1990} proved that every residue appears at most four times in a full period ($m_{q,P}(y) \le 4$), established upper and lower bounds for the number of distinct residues in terms of the restricted period (later sharpened in~\cite{Somer1996}, which also treated Lucas sequences of the second kind), and determined exact linear formulas for the image size when the restricted period equals $q+1$ (which forces $q \equiv 3 \pmod{4}$). Complementing this, Schinzel~\cite{Schinzel1990} determined the possible support sets $S(q)$ of attained frequencies for all $q > 7$ with $q \nmid P(P^2+4)$ (showing in particular that $S(q) = \{0,2,4\}$ whenever the period is congruent to $4 \pmod{8}$), while Somer~\cite{Somer1991} resolved the $Q = +1$ family $u(P, +1)$ where $m(y) \le 2$ and the image size is determined directly by the restricted period. Later works studied maximal frequencies over arbitrary finite fields~\cite{NiederreiterSchinzelSomer1991}, stability and limiting $p$-adic densities modulo prime powers~\cite{CarlipJacobsonSomer1998, BragmanRowland2025}, identical residue distributions and multiplicative frequency transport among equal-period recurrences with matching nonzero discriminant characters modulo primes (for $Q = -1$ in~\cite{SomerKrizek2015, SomerKrizek2016} and for $Q = +1$ in~\cite{SomerKrizek2024}) and modulo prime powers~\cite{SomerKrizek2024}, and the set of all attainable distinct-residue counts as the integral recurrence and modulus vary~\cite{Sanna2022, AccossatoSanna2024} (a global realizability question distinct from determining the full fiber-multiplicity vector of a fixed prime-modulus orbit).
+
+To delineate the boundary between prior literature and new results transparently, we separate three layers:
+\begin{itemize}
+  \item \textbf{Tier 1 (Known foundations):} For $Q = -1$, the upper bound $m_{q,P}(y) \le 4$, the rank--period structure~\cite{Robinson1963, Vinson1963, Somer1980, Somer1990}, the admissible parameter count~\cite{Muller1999} (and Somer's period-counting formula cited in~\cite[p.~268]{Muller1999}), Schinzel's support classification~\cite{Schinzel1990}, Somer's linear image-cardinality formulas~\cite[Theorems~7--8]{Somer1990} together with the full multiplicity vector for $q \equiv 3 \pmod{4}$~\cite[Theorem~2.4(i)--(ii)]{SomerKrizek2016}, and the identical-distribution and multiplicative-transport theorems for equal-period sequences $u(P,-1)$ with equal quadratic discriminant character modulo primes~\cite[Theorem~2.1]{SomerKrizek2015}, \cite[Theorem~2.1]{SomerKrizek2016} are established in the literature (for the $Q = +1$ prime-modulus transport and prime-power extensions for $Q = \pm 1$, see~\cite{SomerKrizek2024}). None of these results is claimed as new.
+  \item \textbf{Tier 2 (Unified character-theoretic derivations):} Working directly from two-shell exhaustion in $\mathbb{F}_{q^2}^{\times}$, we express the fiber multiplicity in the pointwise character form $m_{q,P}(y) = 2 + \chi_q(\Delta y^2 + 4) + \chi_q(\Delta y^2 - 4)$ (Theorem~\ref{thm:pointwise}), which serves primarily as the algebraic entry point to centered moment calculations. As secondary consequences, it yields a two-line alternative derivation of multiplicative dilation equivalence in the inert-maximal regime (Theorem~\ref{thm:dilation}; cf.~\cite[Theorem~2.1]{SomerKrizek2016}) and, via the supersingular vanishing $a_q(E_1) = 0$, a unified alternative proof of the known $q \equiv 3 \pmod{4}$ linear image formulas and full multiplicity vector~\cite[Theorem~2.4]{SomerKrizek2016}.
+  \item \textbf{Tier 3 (Main quantitative contributions):} Relative to the cited literature, the paper establishes four main quantitative results, with the multi-shell reciprocity and non-CM three-shell classification at its core:
+  \begin{enumerate}
+    \item[(C1)] \emph{Multi-shell inversion reciprocity and closed-form three-shell stratification ($\operatorname{ord}(Q) = 3$):} Extending the inert-maximal multi-shell setup to general determinants $Q \in \mathbb{F}_q^{\times}$ of order $d$ (Proposition~\ref{prop:general_Q}), we prove a pointwise inversion reciprocity $m(y) + m(4/(\Delta y)) = 2d$ ($y \neq 0$) in the square-shell regime $\chi_q(Q) = +1$ (Lemma~\ref{lem:reciprocity}) and obtain a complete closed-form classification of $(N_0, \dots, N_6)$ and $|\operatorname{Im}\Phi_{P,Q}|$ for $\operatorname{ord}_{\mathbb{F}_q^{\times}}(Q) = 3$, governed by the single fixed non-CM elliptic curve $E^{(3)} : w^2 = x^3 - x^2 + x$ of conductor $24$ (Theorem~\ref{thm:order3}), together with its exact complete-image primes $q \in \{7, 13, 19\}$.
+    \item[(C2)] \emph{Exact ordinary-branch stratification ($Q = -1$, $q \equiv 1 \pmod{4}$):} Applying a classical quartic Jacobsthal-type folding~\cite[pp.~291--299]{Williams1979}, \cite[Chapter~6]{BerndtEvansWilliams1998} to the centered second moment of $m_{q,P}$ reduces the correlation sum uniformly to $S_{4,P}(q) = -1 + a_q(E_1)$ on the Gauss CM elliptic curve $E_1 : w^2 = x^3 - x$ (Lemma~\ref{lem:CM_folding}). In the ordinary branch $q \equiv 1 \pmod{4}$, this evaluates in closed form the common stratum vector $(N_0, N_2, N_4)$ and the image size $|\operatorname{Im}\Phi_P| = (3q + 3 - a_q(E_1))/4$ (Theorem~\ref{thm:CM_main}(3b)), going beyond the support, bound, and identical-distribution results summarized in Table~\ref{tab:literature_comparison} and collapsing Somer's $O(q)$-wide bounds~\cite{Somer1990, Somer1996} to exact identities.
+    \item[(C3)] \emph{Exact four-square-shell stratification ($d = 4$, $q \equiv 1 \pmod{8}$):} Pairing Lemma~\ref{lem:reciprocity} and the pairwise shell correlation sum with a single four-shell sign correlation determines the remaining even strata $(N_0, N_2, N_4)$ (subject to the total-count relation) without expanding the full fourth moment, giving $(N_0, \dots, N_8)$ in closed form and the exact complete-image primes $q \in \{17, 41, 73\}$ via $E_1$, $E^{(4)} : w^2 = u^3 + 2u^2 + 2u$, and $G : w^2 = t^5 - t$ (whose trace reduces on $q \equiv 1 \pmod{8}$ to $E_2 : w^2 = u^3 + 4u^2 + 2u$; Proposition~\ref{prop:order4}).
+    \item[(C4)] \emph{Unconditional CM vs.\ Sato--Tate fluctuation contrast:} Identifying the normalized orbit-image fluctuations with normalized Frobenius traces, and applying the established theorems of Hecke~\cite{Hecke1920}, Breuil--Conrad--Diamond--Taylor~\cite{BreuilConradDiamondTaylor2001}, Newton--Thorne~\cite{NewtonThorne2021}, Jacquet--Shalika~\cite{JacquetShalika1976}, and Serre~\cite{Serre1968}, we deduce an unconditional contrast in the weak limits of empirical image fluctuations between the two-shell ($Q = -1$, CM Dirac--arcsine law) and three-shell ($\operatorname{ord}(Q) = 3$, Sato--Tate semicircle law on $q \equiv 1 \pmod{3}$ and separately on $q \equiv 1, 7 \pmod{12}$) families (Corollary~\ref{cor:sato_tate}).
+  \end{enumerate}
+\end{itemize}
+
+\subsection{Companion Matrix Orbit and Two-Shell Decomposition}
+Let $q > 2$ be an odd prime and $\mathcal{P}_q := \mathbb{F}_q^2$. For $P \in \mathbb{F}_q^{\times}$, consider the companion matrix
+\[
+  U_P = \begin{pmatrix} P & 1 \\ 1 & 0 \end{pmatrix} \in \mathrm{GL}_2(\mathbb{F}_q),
+\]
+together with the associated Lucas sequence of the second kind $v_0 = 2$, $v_1 = P$, $v_{n+1} = P v_n + v_{n-1} \pmod{q}$, and discriminant $\Delta := P^2 + 4 \in \mathbb{F}_q$. Anchoring the orbit at $\mathbf{z}_0 = \begin{pmatrix} u_1 \\ u_0 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ and noting that $U_P^n = \begin{pmatrix} u_{n+1} & u_n \\ u_n & u_{n-1} \end{pmatrix}$ for $n \ge 1$, the state vector at step $n \ge 0$ is
+\[
+  \mathbf{z}_n = U_P^n \begin{pmatrix} 1 \\ 0 \end{pmatrix}
+  = \begin{pmatrix} u_{n+1} \bmod q \\ u_n \bmod q \end{pmatrix}
+  \in \mathcal{P}_q \setminus \{(0,0)\}.
+\]
+Let $\pi_P(q)$ denote the minimal positive period of $(u_n \bmod q)$, and let
+\[
+  \Phi_P : \mathbb{Z}/\pi_P(q)\mathbb{Z} \longrightarrow \mathbb{F}_q,
+  \qquad
+  \Phi_P(n) := \operatorname{pr}_2(\mathbf{z}_n) = u_n \bmod q,
+\]
+be the projection onto the sequence coordinate.
+
+\begin{remark}[Two-Shell Confinement and Determinant Parity]\label{rem:symplectic}
+Passing via the invertible linear change of coordinates $(u_{n+1}, u_n) \mapsto (v_n, u_n) = (2u_{n+1} - P u_n, u_n)$ (valid since $q > 2$), the Lucas--Cassini norm identity $v_n^2 - \Delta u_n^2 = 4(-1)^n$ confines the trajectory to the union of two disjoint quadratic shells:
+\[
+  \mathcal{C}_{q,P}^+ : x^2 - \Delta y^2 = 4 \quad (n \text{ even}),
+  \qquad
+  \mathcal{C}_{q,P}^- : x^2 - \Delta y^2 = -4 \quad (n \text{ odd}),
+\]
+which are disjoint because $4 \not\equiv -4 \pmod{q}$. Since $\det(U_P) = -1$, the one-step map $U_P$ alternates between $\mathcal{C}_{q,P}^+$ and $\mathcal{C}_{q,P}^-$, whereas its two-step iterate
+\[
+  U_P^2 = \begin{pmatrix} P^2 + 1 & P \\ P & 1 \end{pmatrix} \in \mathrm{SL}_2(\mathbb{F}_q)
+\]
+is area-preserving (symplectic) and preserves each shell individually (at $P = 1$, its integral lift is the standard Arnold Cat Map; cf.\ Remark~\ref{rem:weil}).
+\end{remark}
+
+\subsection{Admissible Parameters and Rank--Scalar Decomposition}
+Let $\chi_q(\cdot) = \left(\frac{\cdot}{q}\right)$ denote the Legendre symbol modulo $q$ (with $\chi_q(0) = 0$).
+
+\begin{definition}[Admissible Inert-Maximal Pairs]\label{def:admissible}
+Let $q > 2$ be prime and $P \in \mathbb{F}_q^{\times}$ with discriminant $\Delta = P^2 + 4$. We call $(q, P)$ an \emph{admissible inert-maximal pair} (and say $P$ is \emph{admissible} for $q$) if:
+\begin{enumerate}
+  \item $\Delta \not\equiv 0 \pmod{q}$ and $\chi_q(\Delta) = -1$ (inertness);
+  \item the characteristic root $\alpha_P := \frac{P + \sqrt{\Delta}}{2} \in \mathbb{F}_{q^2}^{\times}$ satisfies $\operatorname{ord}_{\mathbb{F}_{q^2}^{\times}}(\alpha_P) = 2(q+1)$ (maximal order; independent of the choice of square root $\sqrt{\Delta}$, as the two roots are Frobenius conjugates).
+\end{enumerate}
+For an admissible pair $(q, P)$, we define the \emph{pointwise fiber multiplicity}
+\[
+  m_{q,P}(y) := \#\bigl\{0 \le n < \pi_P(q) : u_n \equiv y \pmod{q}\bigr\} \qquad (y \in \mathbb{F}_q),
+\]
+the \emph{multiplicity level sets} $\mathcal{S}_{j,P}(q) := \{y \in \mathbb{F}_q : m_{q,P}(y) = j\}$, and the \emph{stratum cardinalities} $N_{j,P}(q) := \#\mathcal{S}_{j,P}(q)$.
+\end{definition}
+
+We next record the exact count of admissible parameters together with the rank-scalar block structure connecting the classical rank--period theory~\cite{Robinson1963, Vinson1963, Somer1980, Somer1990} to fiber multiplicities.
+
+\begin{proposition}[Admissible Parameters and Rank--Scalar Decomposition]\label{prop:rank_scalar}
+Let $q > 2$ be prime.
+\begin{enumerate}
+  \item The number of admissible inert-maximal parameters $P \in \mathbb{F}_q^{\times}$ is exactly $\varphi(2(q+1))/2$; in particular, admissible parameters exist for every odd prime $q$.
+  \item For any admissible parameter $P \in \mathbb{F}_q^{\times}$, the minimal period of $(u_n \bmod q)$ is $\pi_P(q) = 2(q+1)$, and the rank of apparition $\rho = \rho_P(q) := \min\{n \ge 1 : u_n \equiv 0 \pmod{q}\}$ is given by
+  \[
+    \rho = \begin{cases}
+      q + 1 & \text{if } q \equiv 3 \pmod{4}, \\
+      \dfrac{q + 1}{2} & \text{if } q \equiv 1 \pmod{4}.
+    \end{cases}
+  \]
+  Moreover, $U_P^{\rho} = s\,I$ where $s = u_{\rho-1} = \alpha_P^{\rho} \in \mathbb{F}_q^{\times}$ has multiplicative order $\beta := \operatorname{ord}_{\mathbb{F}_q^{\times}}(s) = 2(q+1)/\rho$. Thus $s = -1$ ($\beta = 2$) if $q \equiv 3 \pmod{4}$, and $s^2 = -1$ ($\beta = 4$) if $q \equiv 1 \pmod{4}$.
+  \item For all $n \ge 0$, $u_{n+\rho} = s\,u_n$ in $\mathbb{F}_q$. Consequently, $m_{q,P}(sy) = m_{q,P}(y)$ for all $y \in \mathbb{F}_q$, $m_{q,P}(0) = \beta$, and for every $y \in \mathbb{F}_q^{\times}$,
+  \begin{equation}\label{eq:block_multiplicity}
+    m_{q,P}(y) = \#\bigl\{0 \le n < \rho : u_n \in y\langle s \rangle\bigr\}.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Because $q > 2$, we have $2(q+1) \mid (q^2 - 1)$, so the cyclic group $\mathbb{F}_{q^2}^{\times}$ contains exactly $\varphi(2(q+1))$ elements $\alpha$ of order $2(q+1)$. None of these elements lies in $\mathbb{F}_q^{\times}$, since $2(q+1) > q - 1$. For any such $\alpha$, the element $\alpha^{q+1}$ has order $2$ in $\mathbb{F}_{q^2}^{\times}$, hence $\mathrm{Norm}_{\mathbb{F}_{q^2}/\mathbb{F}_q}(\alpha) = \alpha^{q+1} = -1$, i.e., $\alpha^q = -\alpha^{-1}$. Setting $P := \alpha + \alpha^q \in \mathbb{F}_q$, the minimal polynomial of $\alpha$ over $\mathbb{F}_q$ is $(X-\alpha)(X-\alpha^q) = X^2 - P X - 1$ with discriminant $\Delta = P^2 + 4$. Because $\alpha \notin \mathbb{F}_q$, this polynomial is irreducible over $\mathbb{F}_q$, so $\Delta \neq 0$ and $\chi_q(\Delta) = -1$. Moreover, $P \neq 0$, since $P = 0$ would force $\alpha^2 = 1$, contradicting $\operatorname{ord}(\alpha) = 2(q+1) \ge 8$. The Frobenius conjugates $\{\alpha, \alpha^q\}$ produce the same trace $P$, and distinct conjugate pairs have distinct minimal polynomials and hence distinct traces $P$. Conversely, every admissible $P \in \mathbb{F}_q^{\times}$ yields a conjugate pair $\{\alpha_P, \alpha_P^q\}$ of order $2(q+1)$. Thus there are exactly $\varphi(2(q+1))/2$ admissible parameters.
+
+(2) Let $\alpha = \alpha_P$. From $\alpha^q = -\alpha^{-1}$ and the Binet formula $u_n = (\alpha^n - \alpha^{qn})/(\alpha - \alpha^q)$, we have $v_n = \alpha^n + \alpha^{qn} = 2u_{n+1} - P u_n$. If $u_{n+k} = u_n$ for all $n \ge 0$, then $v_{n+k} = v_n$ for all $n \ge 0$, hence $\alpha^{n+k} = \frac{v_{n+k} + u_{n+k}\sqrt{\Delta}}{2} = \alpha^n$, so $\alpha^k = 1$ and $2(q+1) \mid k$. Conversely, $\alpha^{2(q+1)} = 1$ implies $u_{n+2(q+1)} = u_n$, giving $\pi_P(q) = 2(q+1)$.
+
+Next, $u_n = 0 \iff \alpha^n = \alpha^{qn} \iff \alpha^{n(q-1)} = 1 \iff 2(q+1) \mid n(q-1)$. Since $\gcd(q+1, q-1) = 2$, an inspection of $2$-adic valuations yields $\gcd(2(q+1), q-1) = 2$ if $q \equiv 3 \pmod{4}$ and $\gcd(2(q+1), q-1) = 4$ if $q \equiv 1 \pmod{4}$, giving $\rho = 2(q+1)/\gcd(2(q+1), q-1)$ as stated. By induction from $U_P^2 = P U_P + I$, we have $U_P^n = u_n U_P + u_{n-1} I$ for all $n \ge 1$; evaluating at $n = \rho$ yields $U_P^{\rho} = u_{\rho-1} I = s I$. Since $\alpha$ is an eigenvalue of $U_P$ over $\mathbb{F}_{q^2}$, $\alpha^{\rho}$ is an eigenvalue of $U_P^{\rho} = sI$, whence $s = \alpha^{\rho}$ and $\operatorname{ord}_{\mathbb{F}_q^{\times}}(s) = 2(q+1)/\rho$.
+
+(3) Applying $U_P^{\rho} = sI$ to $\mathbf{z}_n$ gives $\mathbf{z}_{n+\rho} = s\,\mathbf{z}_n$, hence $u_{n+\rho} = s\,u_n$ for all $n \ge 0$. Thus the full period $0 \le m < 2(q+1) = \beta\rho$ decomposes uniquely as $m = k\rho + n$ ($0 \le k < \beta$, $0 \le n < \rho$) with $u_{k\rho+n} = s^k u_n$. For $y = 0$, $u_n = 0$ occurs in $0 \le n < \rho$ only at $n = 0$, so $m_{q,P}(0) = \beta$. For $y \in \mathbb{F}_q^{\times}$ and fixed $0 \le n < \rho$, the equation $s^k u_n = y$ has a solution $k \in \{0, \dots, \beta-1\}$ if and only if $u_n \in y\langle s \rangle$, and this $k$ is unique because the elements $1, s, \dots, s^{\beta-1}$ are distinct. Summing over $0 \le n < \rho$ yields~\eqref{eq:block_multiplicity}, and the invariance $m_{q,P}(sy) = m_{q,P}(y)$ follows immediately (cf.~\cite[Lemma~10]{Somer1990}).
+\end{proof}
+
+\begin{lemma}[Equivalence with Maximal Inert Rank]\label{lem:rank_equiv}
+Let $q > 2$ be prime and $P \in \mathbb{F}_q$. Define
+\[
+  \rho_{\max}(q) := \begin{cases}
+    q + 1 & \text{if } q \equiv 3 \pmod{4}, \\
+    \dfrac{q + 1}{2} & \text{if } q \equiv 1 \pmod{4}.
+  \end{cases}
+\]
+Write $\rho_P(q)$ for the first positive index with $u_n = 0$. Then $(q, P)$ is an admissible inert-maximal pair (Definition~\ref{def:admissible}) if and only if $\rho_P(q) = \rho_{\max}(q)$.
+\end{lemma}
+
+\begin{proof}
+The forward implication is Proposition~\ref{prop:rank_scalar}(2). Conversely, suppose $\rho_P(q) = \rho_{\max}(q)$. Since $q \ge 3$, we have $\rho_{\max}(q) \ge 3$, whereas $P = 0$ gives $u_2 = 0$ and $\rho_0(q) = 2$; hence $P \in \mathbb{F}_q^{\times}$. We examine the three cases for $\Delta = P^2 + 4 \in \mathbb{F}_q$:
+\begin{itemize}
+  \item If $\Delta = 0$, then $X^2 - P X - 1$ has repeated root $\alpha = P/2 \in \mathbb{F}_q^{\times}$ and $u_n = n \alpha^{n-1}$, whence $\rho_P(q) = q \neq \rho_{\max}(q)$.
+  \item If $\chi_q(\Delta) = +1$, then the distinct roots $\alpha, \bar{\alpha} \in \mathbb{F}_q^{\times}$ satisfy $u_n = (\alpha^n - \bar{\alpha}^n)/(\alpha - \bar{\alpha})$, so $\rho_P(q) = \operatorname{ord}_{\mathbb{F}_q^{\times}}(\alpha/\bar{\alpha})$ divides $q - 1$. This is impossible when $q \equiv 3 \pmod{4}$ since $q + 1 > q - 1$, and also impossible when $q \equiv 1 \pmod{4}$ since $(q+1)/2 \ge 3$ is odd and $\gcd\bigl((q+1)/2, q - 1\bigr) = 1$.
+  \item Thus $\chi_q(\Delta) = -1$. Let $\alpha = \alpha_P \in \mathbb{F}_{q^2} \setminus \mathbb{F}_q$ and $m := \operatorname{ord}_{\mathbb{F}_{q^2}^{\times}}(\alpha)$. Because $\alpha^q = -\alpha^{-1}$, we have $\alpha^{q+1} = -1$ and $\alpha^{2(q+1)} = 1$, so $m \mid 2(q+1)$ and $m \nmid (q+1)$, which gives $v_2(m) = v_2(q+1) + 1$. As in the proof of Proposition~\ref{prop:rank_scalar}(2), $u_n = 0 \iff \alpha^{n(q-1)} = 1 \iff m \mid n(q-1)$, so $\rho_P(q) = m / \gcd(m, q-1)$.
+  \begin{itemize}
+    \item If $q \equiv 3 \pmod{4}$, then $v_2(q-1) = 1$ and $\gcd(2(q+1), q-1) = 2$; since $m$ is even, $\gcd(m, q-1) = 2$, so $q + 1 = \rho_P(q) = m/2$, i.e., $m = 2(q+1)$.
+    \item If $q \equiv 1 \pmod{4}$, then $v_2(q+1) = 1$, so $v_2(m) = 2$ and $m = 4k$ with $k \mid (q+1)/2$. Since $4 \mid (q-1)$ and $\gcd\bigl((q+1)/2, q-1\bigr) = 1$, we have $\gcd(m, q-1) = 4$, whence $(q+1)/2 = \rho_P(q) = k$ and $m = 4k = 2(q+1)$.
+  \end{itemize}
+\end{itemize}
+Therefore $(q, P)$ satisfies Definition~\ref{def:admissible}.
+\end{proof}
+
+\begin{remark}\label{rem:rank_attribution}
+In Proposition~\ref{prop:rank_scalar}, Part~(2) and the multiplier invariance $m_{q,P}(sy) = m_{q,P}(y)$ in Part~(3) recover the $Q = -1$ inert-maximal specialization of the classical rank--period theory of Robinson~\cite{Robinson1963}, Vinson~\cite{Vinson1963}, and Somer~\cite[Theorem~13]{Somer1980}, \cite[Theorem~4 and Lemma~10]{Somer1990}. Likewise, the parameter count $\varphi(2(q+1))/2$ in Part~(1) agrees with the $Q = -1$ maximal-rank specialization of M\"uller's parameter-counting formulas~\cite[Theorems~3.7 and~3.12, Corollary~3.13]{Muller1999} (cf.\ also Somer's period-counting formula cited in~\cite[p.~268]{Muller1999}). No new rank--period or parameter-counting theory is claimed here; the role of Proposition~\ref{prop:rank_scalar} is to provide a self-contained algebraic setup and to bridge the coset-block count~\eqref{eq:block_multiplicity} with the character-theoretic fiber formula established next.
+\end{remark}
+
+\section{Pointwise Fiber Multiplicity and Dilation Equivalence}
+
+We first prove the exact pointwise formula for $m_{q,P}(y)$ and then deduce the dilation-equivalence principle as its structural consequence.
+
+\begin{theorem}[Pointwise Fiber Multiplicity and Exceptional Fibers]\label{thm:pointwise}
+Let $(q, P)$ be an admissible inert-maximal pair (Definition~\ref{def:admissible}), and define
+\[
+  A_P(y) := \chi_q(\Delta y^2 + 4), \qquad B_P(y) := \chi_q(\Delta y^2 - 4) \qquad (y \in \mathbb{F}_q).
+\]
+Then:
+\begin{enumerate}
+  \item For every $y \in \mathbb{F}_q$ (including ramified values where $\Delta y^2 \pm 4 = 0$),
+  \begin{equation}\label{eq:pointwise_formula}
+    m_{q,P}(y) = 2 + A_P(y) + B_P(y) \in \{0, 1, 2, 3, 4\}.
+  \end{equation}
+  \item The odd-multiplicity stratum cardinalities $N_{1,P}(q)$ and $N_{3,P}(q)$ depend solely on $q \bmod 8$:
+  \begin{equation}\label{eq:N1_N3_exact}
+    \bigl(N_{1,P}(q),\, N_{3,P}(q)\bigr) = \begin{cases}
+      (0, 0) & \text{if } q \equiv 1 \pmod{4}, \\
+      (0, 2) & \text{if } q \equiv 3 \pmod{8}, \\
+      (2, 0) & \text{if } q \equiv 7 \pmod{8}.
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $T := \ker\bigl(\mathrm{Norm}_{\mathbb{F}_{q^2}/\mathbb{F}_q} : \mathbb{F}_{q^2}^{\times} \to \mathbb{F}_q^{\times}\bigr)$ be the norm-$(+1)$ torus of order $q+1$. Since $\mathrm{Norm}(\alpha_P) = -1 \neq 1$, the coset $\alpha_P T = \mathrm{Norm}^{-1}(-1)$ is disjoint from $T$, and $|T \sqcup \alpha_P T| = 2(q+1)$. Because $\operatorname{ord}(\alpha_P) = 2(q+1)$ and $\alpha_P \in \alpha_P T$, the cyclic subgroup $\langle \alpha_P \rangle$ has order $2(q+1)$ and is contained in $T \sqcup \alpha_P T$; hence $\langle \alpha_P \rangle = T \sqcup \alpha_P T$.
+
+Since $q > 2$, the $\mathbb{F}_q$-linear map $\Psi : \mathbb{F}_q^2 \to \mathbb{F}_{q^2}$ defined by $\Psi(x, y) := \frac{x + y\sqrt{\Delta}}{2}$ is a bijection satisfying $\mathrm{Norm}(\Psi(x, y)) = \frac{x^2 - \Delta y^2}{4}$. Therefore $\Psi$ maps the quadratic shells $\mathcal{C}_{q,P}^+ = \{(x,y) \in \mathbb{F}_q^2 : x^2 - \Delta y^2 = 4\}$ and $\mathcal{C}_{q,P}^- = \{(x,y) \in \mathbb{F}_q^2 : x^2 - \Delta y^2 = -4\}$ bijectively onto $T$ and $\alpha_P T$, respectively. Moreover, $\Psi(v_n, u_n) = \alpha_P^n$ for all $n \ge 0$ (verified at $n = 0, 1$ and preserved by the recurrence). Because $\pi_P(q) = 2(q+1)$ by Proposition~\ref{prop:rank_scalar}(2) and $\alpha_P^n$ ($0 \le n < 2(q+1)$) enumerates $T \sqcup \alpha_P T$ without repetition, the sequence of pairs $\{(v_n, u_n) : 0 \le n < 2(q+1)\}$ bijects onto the disjoint union $\mathcal{C}_{q,P}^+ \sqcup \mathcal{C}_{q,P}^-$.
+
+Fix any $y \in \mathbb{F}_q$. Counting indices $0 \le n < 2(q+1)$ with $u_n = y$ therefore reduces to counting points with second coordinate $y$ on each shell:
+\begin{align*}
+  m_{q,P}(y)
+  &= \#\bigl\{x \in \mathbb{F}_q : x^2 = \Delta y^2 + 4\bigr\}
+   + \#\bigl\{x \in \mathbb{F}_q : x^2 = \Delta y^2 - 4\bigr\} \\
+  &= \bigl(1 + \chi_q(\Delta y^2 + 4)\bigr) + \bigl(1 + \chi_q(\Delta y^2 - 4)\bigr)
+  = 2 + A_P(y) + B_P(y),
+\end{align*}
+where the identity $\#\{x \in \mathbb{F}_q : x^2 = a\} = 1 + \chi_q(a)$ holds for every $a \in \mathbb{F}_q$, including $a = 0$.
+
+(2) By~\eqref{eq:pointwise_formula}, $m_{q,P}(y)$ is odd if and only if exactly one of $A_P(y), B_P(y)$ vanishes (both cannot vanish simultaneously because $4 \not\equiv -4 \pmod{q}$). First, $\Delta y^2 - 4 = 0$ has no solution in $\mathbb{F}_q$, since $\Delta y^2 = 4$ would force $\chi_q(\Delta) = \chi_q(4) = +1$, contradicting inertness; thus $B_P(y) \in \{-1, +1\}$ for every $y \in \mathbb{F}_q$. Second, $\Delta y^2 + 4 = 0 \iff y^2 = -4/\Delta$. Since $\chi_q(-4/\Delta) = \chi_q(-1)\chi_q(\Delta) = -\chi_q(-1)$:
+\begin{itemize}
+  \item If $q \equiv 1 \pmod{4}$, then $\chi_q(-4/\Delta) = -1$, so $A_P(y) \neq 0$ for all $y \in \mathbb{F}_q$, giving $N_{1,P}(q) = N_{3,P}(q) = 0$.
+  \item If $q \equiv 3 \pmod{4}$, then $\chi_q(-4/\Delta) = +1$, so $\Delta y^2 + 4 = 0$ has exactly two distinct roots $\pm y_0 \in \mathbb{F}_q^{\times}$. Explicitly, setting $n := \rho/2 = (q+1)/2$, we see that $n$ is even and $\alpha_P^{2n} = \alpha_P^{q+1} = -1$, so $\alpha_P^{qn} = (-\alpha_P^{-1})^n = \alpha_P^{-n} = -\alpha_P^n$; hence $v_n = \alpha_P^n + \alpha_P^{qn} = 0$, and the shell identity $v_n^2 - \Delta u_n^2 = 4(-1)^n = 4$ gives $\Delta u_n^2 + 4 = 0$. Since $u_{3n} = u_{n+\rho} = -u_n$ and $u_n \neq 0$, these two roots are precisely $\{u_{\rho/2}, u_{3\rho/2}\} = \{\pm 2/\sqrt{-\Delta}\}$ (cf.~\cite[Lemma~12(ii)]{Somer1990}). At $y = \pm y_0$, we have $A_P(\pm y_0) = 0$ and $\Delta y_0^2 - 4 = -8$, so
+  \[
+    m_{q,P}(\pm y_0) = 2 + \chi_q(-8) = 2 + \chi_q(-2) = \begin{cases}
+      3 & \text{if } q \equiv 3 \pmod{8}, \\
+      1 & \text{if } q \equiv 7 \pmod{8}.
+    \end{cases}
+  \]
+\end{itemize}
+This proves~\eqref{eq:N1_N3_exact}.
+\end{proof}
+
+\begin{remark}[Essential Role of Maximality and Scope]\label{rem:maximality_scope}
+The maximality condition $\operatorname{ord}_{\mathbb{F}_{q^2}^{\times}}(\alpha_P) = 2(q+1)$ is essential for the proof of Theorem~\ref{thm:pointwise}: only when $\langle \alpha_P \rangle$ attains the full order $2(q+1)$ does $\{\alpha_P^n : 0 \le n < 2(q+1)\}$ exhaust $T \sqcup \alpha_P T$ without repetition, converting fiber counting into unconditional point counting on the quadratic shells $\mathcal{C}_{q,P}^{\pm}$. For an inert but non-maximal parameter $P$ (where $\operatorname{ord}(\alpha_P) = 2(q+1)/k$ for an odd index $k > 1$), the orbit visits only a proper subgroup of $T \sqcup \alpha_P T$, so~\eqref{eq:pointwise_formula} fails and the fiber counts require restricting the shell equations by $k$-th power residue conditions on $T$, which lies outside the scope of this paper. By Proposition~\ref{prop:rank_scalar}(1), the proportion of nonzero parameters $P \in \mathbb{F}_q^{\times}$ that are inert-maximal satisfies
+\[
+  \frac{\varphi\bigl(2(q+1)\bigr)}{2(q-1)} \le \frac{q+1}{2(q-1)},
+\]
+with equality precisely when $q + 1$ is a power of $2$. In particular, the limit superior of this proportion over odd primes $q$ is at most $1/2$.
+\end{remark}
+
+As an immediate structural consequence of Theorem~\ref{thm:pointwise}, varying the admissible parameter $P$ for a fixed prime $q$ acts on the multiplicity stratification purely by a multiplicative dilation.
+
+\begin{theorem}[Dilation Equivalence]\label{thm:dilation}
+Let $q > 2$ be prime, and let $P_1, P_2 \in \mathbb{F}_q^{\times}$ be two admissible inert-maximal parameters for $q$, with discriminants $\Delta_1 = P_1^2 + 4$ and $\Delta_2 = P_2^2 + 4$. Then there exists $c \in \mathbb{F}_q^{\times}$, unique up to sign as a square root of $\Delta_2/\Delta_1$ in $\mathbb{F}_q^{\times}$ (i.e., $\Delta_2 = c^2 \Delta_1$), such that for every $y \in \mathbb{F}_q$ and $j \in \{0, 1, 2, 3, 4\}$:
+\begin{enumerate}
+  \item $m_{q,P_2}(y) = m_{q,P_1}(cy)$;
+  \item $\mathcal{S}_{j,P_2}(q) = c^{-1}\mathcal{S}_{j,P_1}(q)$;
+  \item $N_{j,P_2}(q) = N_{j,P_1}(q)$ and $|\operatorname{Im}\Phi_{P_2}| = |\operatorname{Im}\Phi_{P_1}|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $\chi_q(\Delta_1) = \chi_q(\Delta_2) = -1$ and the subgroup $(\mathbb{F}_q^{\times})^2$ has index $2$ in $\mathbb{F}_q^{\times}$, the quotient $\Delta_2/\Delta_1$ is a nonzero square in $\mathbb{F}_q^{\times}$; hence $\Delta_2 = c^2 \Delta_1$ for some $c \in \mathbb{F}_q^{\times}$ unique up to sign. Applying Theorem~\ref{thm:pointwise}(1),
+\begin{align*}
+  m_{q,P_2}(y)
+  &= 2 + \chi_q(\Delta_2 y^2 + 4) + \chi_q(\Delta_2 y^2 - 4) \\
+  &= 2 + \chi_q\bigl(\Delta_1(cy)^2 + 4\bigr) + \chi_q\bigl(\Delta_1(cy)^2 - 4\bigr)
+  = m_{q,P_1}(cy).
+\end{align*}
+Hence $y \in \mathcal{S}_{j,P_2}(q) \iff cy \in \mathcal{S}_{j,P_1}(q) \iff y \in c^{-1}\mathcal{S}_{j,P_1}(q)$. Because $y \mapsto c^{-1}y$ is a bijection on $\mathbb{F}_q$, Part~(3) follows directly.
+\end{proof}
+
+\begin{remark}[Relation to Somer--K\v{r}\'{\i}\v{z}ek, Rank-Coset Symmetry, and Matrix Conjugacy]\label{rem:conjugacy}
+Theorem~\ref{thm:dilation} recovers the prime-modulus identical-distribution theorem of Somer and K\v{r}\'{\i}\v{z}ek~\cite[Theorem~2.1, Corollaries~5.3 and~5.4]{SomerKrizek2015} and its sharpened multiplicative frequency transport~\cite[Theorem~2.1, Corollaries~5.1 and~5.2]{SomerKrizek2016} for the inert-maximal $Q = -1$ family by direct substitution in~\eqref{eq:pointwise_formula} (note that~\cite{SomerKrizek2015} writes $w_{n+2} = a w_{n+1} - b w_n$ with $b = -1$, whereas~\cite{SomerKrizek2016, SomerKrizek2024} write $w_{n+2} = a w_{n+1} + b w_n$ with $b = 1$ for this same family; the explicit factor $\sqrt{D_2 D_1^{-1}}$ for $A_{u'}(d) = A_u(cd)$ also appears in~\cite[Theorem~1.12]{SomerKrizek2024}). For comparison,~\cite[Theorems~2.1--2.2]{SomerKrizek2024} treat the prime-modulus transport for $Q = +1$, and~\cite[Theorems~2.5--2.6]{SomerKrizek2024} prove prime-power transport for $Q = -1$ (under odd restricted period $h_u(p)$) and $Q = +1$ (under $\lambda_u(p) \not\equiv 0 \pmod{4}$) subject to the additional growth hypothesis $h_u(p) \neq h_u(p^2)$. The prime-power setting is not covered by our proof.
+
+When $q \equiv 1 \pmod{4}$ and $s \in \mathbb{F}_q^{\times}$ satisfies $s^2 = -1$ (Proposition~\ref{prop:rank_scalar}), we have $A_P(sy) = \chi_q(-\Delta y^2 + 4) = \chi_q(-1)\chi_q(\Delta y^2 - 4) = B_P(y)$ and similarly $B_P(sy) = A_P(y)$, giving an immediate character-theoretic check of $m_{q,P}(sy) = m_{q,P}(y)$ (and showing that when $q \equiv 1 \pmod{4}$, all four elements of the coset $c^{-1}\langle s \rangle$ transport $\mathcal{S}_{j,P_1}(q)$ to $\mathcal{S}_{j,P_2}(q)$ via $\mathcal{S}_{j,P_2}(q) = c^{-1}\mathcal{S}_{j,P_1}(q)$, even though only $\pm c$ satisfy $\Delta_2 = c^2 \Delta_1$).
+
+Furthermore, any matrix $M \in \mathrm{GL}_2(\mathbb{F}_q)$ with $\det M = -1$, $\operatorname{tr}(M) = P$, and irreducible characteristic polynomial $\lambda^2 - P\lambda - 1$ is conjugate in $\mathrm{GL}_2(\mathbb{F}_q)$ to $U_P$, say $M = C U_P C^{-1}$. However, conjugacy alone does not preserve fiber multiplicities with respect to a fixed coordinate projection: the classification of Theorems~\ref{thm:pointwise} and~\ref{thm:CM_main} transfers to the $M$-orbit of $C\mathbf{z}_0$ when the projection is transported to $\operatorname{pr}_2 \circ C^{-1}$; for a different linear functional the multiplicity function is in general different.
+\end{remark}
+
+\section{CM Reduction and Exact Multiplicity Stratification}
+
+Because $N_{j,P}(q)$ is independent of the admissible parameter $P$ by Theorem~\ref{thm:dilation}(3), we write $N_j(q) := N_{j,P}(q)$ for $0 \le j \le 4$.
+
+\begin{lemma}[Quadratic Sums and Universal Quartic CM Folding]\label{lem:CM_folding}
+Let $q > 2$ be prime and $P \in \mathbb{F}_q^{\times}$ satisfy $\chi_q(\Delta) = -1$ where $\Delta = P^2 + 4$. Define the Frobenius trace of the Gauss CM elliptic curve $E_1 : w^2 = x^3 - x$ over $\mathbb{F}_q$ unconditionally by
+\begin{equation}\label{eq:def_aq}
+  a_q(E_1) := -\sum_{x \in \mathbb{F}_q} \chi_q(x^3 - x) = q + 1 - \#E_1(\mathbb{F}_q).
+\end{equation}
+Then:
+\begin{enumerate}
+  \item $\displaystyle\sum_{y \in \mathbb{F}_q} A_P(y) = +1$ and $\displaystyle\sum_{y \in \mathbb{F}_q} B_P(y) = +1$.
+  \item The quartic Jacobsthal-type sum $S_{4,P}(q) := \sum_{y \in \mathbb{F}_q} A_P(y)B_P(y) = \sum_{y \in \mathbb{F}_q} \chi_q(\Delta^2 y^4 - 16)$ is independent of $P$ and satisfies
+  \begin{equation}\label{eq:S4_CM}
+    S_{4,P}(q) = -1 + a_q(E_1).
+  \end{equation}
+  In particular, $a_q(E_1) = 0$ (and $S_{4,P}(q) = -1$) if $q \equiv 3 \pmod{4}$, while $|a_q(E_1)| \le 2\sqrt{q}$ if $q \equiv 1 \pmod{4}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For any $a, c \in \mathbb{F}_q^{\times}$, grouping via $t = y^2$ gives
+\[
+  \sum_{y \in \mathbb{F}_q} \chi_q(a y^2 + c)
+  = \sum_{t \in \mathbb{F}_q} \bigl(1 + \chi_q(t)\bigr)\chi_q(a t + c)
+  = \sum_{t \in \mathbb{F}_q} \chi_q(a t + c)
+  + \sum_{t \in \mathbb{F}_q^{\times}} \chi_q\bigl(t(a t + c)\bigr).
+\]
+The first sum vanishes because $t \mapsto a t + c$ is a bijection on $\mathbb{F}_q$. In the second sum, substituting $u = t^{-1} \in \mathbb{F}_q^{\times}$ yields $\chi_q\bigl(t(a t + c)\bigr) = \chi_q\bigl(t^2(a + c u)\bigr) = \chi_q(a + c u)$, whence
+\[
+  \sum_{u \in \mathbb{F}_q^{\times}} \chi_q(a + c u)
+  = \sum_{z \in \mathbb{F}_q} \chi_q(z) - \chi_q(a) = -\chi_q(a).
+\]
+Applying this identity to $a = \Delta$ (with $\chi_q(\Delta) = -1$) and $c = \pm 4$ yields both claims.
+
+(2) Notice first that $A_P(y)B_P(y) = \chi_q(\Delta y^2 + 4)\chi_q(\Delta y^2 - 4) = \chi_q(\Delta^2 y^4 - 16)$ holds for \emph{every} $y \in \mathbb{F}_q$, including any ramified root of $\Delta y^2 + 4 = 0$ (where both sides equal $0$). Grouping terms via $t = y^2$ and using $\#\{y \in \mathbb{F}_q : y^2 = t\} = 1 + \chi_q(t)$ for all $t \in \mathbb{F}_q$, we obtain
+\[
+  S_{4,P}(q)
+  = \sum_{t \in \mathbb{F}_q} \bigl(1 + \chi_q(t)\bigr)\chi_q(\Delta^2 t^2 - 16)
+  = \sum_{t \in \mathbb{F}_q} \chi_q(\Delta^2 t^2 - 16)
+  + \sum_{t \in \mathbb{F}_q} \chi_q(\Delta^2 t^3 - 16 t).
+\]
+Since $\Delta^2 \neq 0$ and $-16 \neq 0$ in $\mathbb{F}_q$, the first sum equals $-\chi_q(\Delta^2) = -1$. In the second sum, substitute $t = \frac{4}{\Delta} x$ (a bijection on $\mathbb{F}_q$ since $q > 2$ and $\Delta \neq 0$):
+\[
+  \Delta^2 t^3 - 16 t
+  = \Delta^2\left(\frac{64}{\Delta^3} x^3\right) - 16\left(\frac{4}{\Delta} x\right)
+  = \frac{64}{\Delta}(x^3 - x).
+\]
+Since $64 = 8^2$ is a nonzero square in $\mathbb{F}_q$, we have $\chi_q(64/\Delta) = \chi_q(\Delta) = -1$, whence
+\[
+  \sum_{t \in \mathbb{F}_q} \chi_q(\Delta^2 t^3 - 16 t)
+  = -\sum_{x \in \mathbb{F}_q} \chi_q(x^3 - x)
+  = a_q(E_1),
+\]
+proving~\eqref{eq:S4_CM} (cf.~\cite[Chapter~6]{BerndtEvansWilliams1998} for the classical theory of Jacobsthal sums over $\mathbb{F}_p$, and~\cite[pp.~291--299]{Williams1979} for the reduction of quartic character sums to traces of CM elliptic curves via Deuring's theorem). When $q \equiv 3 \pmod{4}$, the change of variables $x \mapsto -x$ multiplies $\chi_q(x^3 - x)$ by $\chi_q(-1) = -1$, so $a_q(E_1) = 0$ (including $q = 3$, where $x^3 - x \equiv 0$ for all $x \in \mathbb{F}_3$). For $q \equiv 1 \pmod{4}$, Hasse's theorem gives $|a_q(E_1)| \le 2\sqrt{q}$.
+\end{proof}
+
+\begin{remark}[Gauss's Formula for $a_q(E_1)$ when $q \equiv 1 \pmod{4}$]\label{rem:gauss}
+When $q \equiv 1 \pmod{4}$, let $q = a^2 + b^2$ be the unique representation with $a$ odd, $b > 0$ even, and $a + b \equiv 1 \pmod{4}$ (so that $\pi = a + bi$ is primary, i.e., $\pi \equiv 1 \pmod{2 + 2i}$, and $a$ is uniquely determined). By Gauss's theorem~\cite[Chapter~18, Theorem~5]{IrelandRosen1990}, $\#E_1(\mathbb{F}_q) = q + 1 - 2a$, so the trace~\eqref{eq:def_aq} equals $a_q(E_1) = +2a$ (e.g.\ $a_5(E_1) = -2$, $a_{13}(E_1) = +6$, $a_{17}(E_1) = +2$). Stating Theorem~\ref{thm:CM_main} directly in terms of the character sum~\eqref{eq:def_aq} is deliberately independent of sign normalizations on $a$.
+\end{remark}
+
+\begin{theorem}[Exact Multiplicity Distribution in the Inert-Maximal Regime]\label{thm:CM_main}
+Let $(q, P)$ be an admissible inert-maximal pair (Definition~\ref{def:admissible}), and let $a_q := a_q(E_1) = -\sum_{x \in \mathbb{F}_q} \chi_q(x^3 - x)$. Then:
+\begin{enumerate}
+  \item \textbf{Counting Identities:}
+  \[
+    \sum_{j=0}^{4} N_j(q) = q, \qquad
+    \sum_{j=0}^{4} j\,N_j(q) = 2(q+1), \qquad
+    |\operatorname{Im}\Phi_P| = \sum_{j=1}^{4} N_j(q) = q - N_0(q).
+  \]
+  \item \textbf{Unified Even-Stratum Formulas:} With $a_q$ and $(N_1(q), N_3(q))$ as in Theorem~\ref{thm:pointwise}(2),
+  \begin{align}
+    N_0(q) &= \frac{q - 3 + a_q}{4} - \frac{N_1(q)}{2}, \label{eq:N0_unified}\\
+    N_2(q) &= \frac{q + 1 - a_q - N_1(q) - N_3(q)}{2}, \label{eq:N2_unified}\\
+    N_4(q) &= \frac{q + 1 + a_q}{4} - \frac{N_3(q)}{2}. \label{eq:N4_unified}
+  \end{align}
+  \item \textbf{Explicit Stratification Across Congruence Regimes:}
+  \begin{enumerate}
+    \item \emph{Supersingular branch ($q \equiv 3 \pmod{4}$, where $a_q = 0$):}
+    \begin{align*}
+      q \equiv 7 \pmod{8} &\implies \bigl(N_0, N_1, N_2, N_3, N_4\bigr) = \left(\frac{q-7}{4},\, 2,\, \frac{q-1}{2},\, 0,\, \frac{q+1}{4}\right), & |\operatorname{Im}\Phi_P| &= \frac{3q+7}{4}, \\
+      q \equiv 3 \pmod{8} &\implies \bigl(N_0, N_1, N_2, N_3, N_4\bigr) = \left(\frac{q-3}{4},\, 0,\, \frac{q-1}{2},\, 2,\, \frac{q-3}{4}\right), & |\operatorname{Im}\Phi_P| &= \frac{3q+3}{4}.
+    \end{align*}
+    \item \emph{Ordinary CM branch ($q \equiv 1 \pmod{4}$):} We have $N_1(q) = N_3(q) = 0$,
+    \[
+      N_0(q) = \frac{q - 3 + a_q}{4}, \qquad
+      N_2(q) = \frac{q + 1 - a_q}{2}, \qquad
+      N_4(q) = \frac{q + 1 + a_q}{4},
+    \]
+    and
+    \[
+      |\operatorname{Im}\Phi_P| = \frac{3q + 3 - a_q}{4}.
+    \]
+    In particular, $\bigl|\,|\operatorname{Im}\Phi_P| - \frac{3q+3}{4}\,\bigr| = \frac{|a_q|}{4} \le \frac{\sqrt{q}}{2}$, and hence
+    \begin{equation}\label{eq:deviation_bound}
+      \left|\,|\operatorname{Im}\Phi_P| - \frac{3q}{4}\,\right| \le \frac{3 + 2\sqrt{q}}{4}.
+    \end{equation}
+  \end{enumerate}
+  \item \textbf{Exact Image-to-Period Ratio:} Since $\pi_P(q) = 2(q+1)$,
+  \begin{equation}\label{eq:image_to_period}
+    \frac{|\operatorname{Im}\Phi_P|}{\pi_P(q)} = \begin{cases}
+      \dfrac{3}{8} & \text{if } q \equiv 3 \pmod{8}, \\[8pt]
+      \dfrac{3}{8} + \dfrac{1}{2(q+1)} & \text{if } q \equiv 7 \pmod{8}, \\[8pt]
+      \dfrac{3}{8} - \dfrac{a_q}{8(q+1)} & \text{if } q \equiv 1 \pmod{4}.
+    \end{cases}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Summing $1$ and $m_{q,P}(y)$ over $y \in \mathbb{F}_q$ gives $\sum_{j=0}^{4} N_j(q) = q$ and $\sum_{j=0}^{4} j\,N_j(q) = \pi_P(q) = 2(q+1)$ (which also follows directly by summing $m_{q,P}(y) = 2 + A_P(y) + B_P(y)$ via Lemma~\ref{lem:CM_folding}(1)).
+
+(2) Subtracting $2\sum_{j=0}^{4} N_j(q) = 2q$ from $\sum_{j=0}^{4} j\,N_j(q) = 2(q+1)$ yields
+\begin{equation}\label{eq:diff_eq}
+  N_4(q) - N_0(q) = 1 + \frac{N_1(q) - N_3(q)}{2}.
+\end{equation}
+Now evaluate the centered second moment $M_2 := \sum_{y \in \mathbb{F}_q} \bigl(m_{q,P}(y) - 2\bigr)^2$ in two ways. First, grouping by multiplicity strata $m_{q,P}(y) \in \{0, 1, 2, 3, 4\}$ gives
+\[
+  M_2 = 4 N_0(q) + N_1(q) + N_3(q) + 4 N_4(q).
+\]
+Second, by Theorem~\ref{thm:pointwise}(1), $m_{q,P}(y) - 2 = A_P(y) + B_P(y)$, so
+\[
+  M_2 = \sum_{y \in \mathbb{F}_q} A_P(y)^2 + \sum_{y \in \mathbb{F}_q} B_P(y)^2 + 2\sum_{y \in \mathbb{F}_q} A_P(y)B_P(y).
+\]
+From the proof of Theorem~\ref{thm:pointwise}(2), $B_P(y)^2 = 1$ for all $y \in \mathbb{F}_q$, while $A_P(y)^2 = 1$ for all $y$ outside the $N_1(q) + N_3(q)$ roots of $\Delta y^2 + 4 = 0$ (where $A_P(y) = 0$). Using Lemma~\ref{lem:CM_folding}(2), we obtain
+\[
+  4 N_0(q) + N_1(q) + N_3(q) + 4 N_4(q)
+  = \bigl(q - N_1(q) - N_3(q)\bigr) + q + 2(-1 + a_q),
+\]
+which simplifies to
+\begin{equation}\label{eq:sum_eq}
+  N_4(q) + N_0(q) = \frac{q - 1 + a_q - N_1(q) - N_3(q)}{2}.
+\end{equation}
+Solving the linear system~\eqref{eq:diff_eq}--\eqref{eq:sum_eq} gives~\eqref{eq:N0_unified} and~\eqref{eq:N4_unified}, and substituting~\eqref{eq:sum_eq} into $N_2(q) = q - (N_0(q) + N_4(q)) - (N_1(q) + N_3(q))$ gives~\eqref{eq:N2_unified}.
+
+(3)--(4) Inserting $(N_1(q), N_3(q))$ from~\eqref{eq:N1_N3_exact} together with $a_q = 0$ for $q \equiv 3 \pmod{4}$ yields all explicit formulas in (3a) and (3b). The bound~\eqref{eq:deviation_bound} follows from $\bigl|\frac{3 - a_q}{4}\bigr| \le \frac{3 + |a_q|}{4} \le \frac{3 + 2\sqrt{q}}{4}$, and dividing $|\operatorname{Im}\Phi_P|$ by $\pi_P(q) = 2(q+1)$ yields~\eqref{eq:image_to_period}.
+\end{proof}
+
+\begin{remark}[Integrality, Divisibility by $4$, and Non-Negativity]\label{rem:integrality_CM}
+In Theorem~\ref{thm:CM_main}(3b), integrality of $(N_0, N_2, N_4)$ can be verified directly from Gauss's formula $a_q(E_1) = 2a$ (Remark~\ref{rem:gauss}), where $q = a^2 + b^2$ with $a$ odd, $b$ even, and $a + b \equiv 1 \pmod{4}$. Indeed, $q - 3 + 2a = (a - 1)(a + 3) + b^2$: if $b \equiv 0 \pmod{4}$ then $a \equiv 1 \pmod{4}$, so $16 \mid (a - 1)(a + 3)$ and $16 \mid b^2$; if $b \equiv 2 \pmod{4}$ then $a \equiv 3 \pmod{4}$, so $(a - 1)(a + 3) \equiv 12 \pmod{16}$ and $b^2 \equiv 4 \pmod{16}$. In both cases $16 \mid (q - 3 + a_q)$, whence $4 \mid N_0(q)$, $4 \mid N_2(q)$, and $4 \mid (N_4(q) - 1)$---consistent with the free action of the order-$4$ multiplier subgroup $\langle s \rangle$ on $\mathbb{F}_q^{\times}$ (Proposition~\ref{prop:rank_scalar}(3), with $m_{q,P}(0) = 4$). Non-negativity of $N_0(q)$ follows immediately from $|a_q| \le 2\sqrt{q}$ for $q \ge 13$ (and directly at $q = 5$, where $a_5 = -2$ and $N_0(5) = 0$).
+\end{remark}
+
+\begin{corollary}[Complete-Image Primes in the Inert-Maximal Regime]\label{cor:complete_image}
+Let $(q, P)$ be an admissible inert-maximal pair. Then $\Phi_P$ is surjective onto $\mathbb{F}_q$ (equivalently, $N_0(q) = 0$) if and only if $q \in \{3, 5, 7\}$, with explicit multiplicity vectors
+\begin{align*}
+  q = 3 &\implies (N_0, N_1, N_2, N_3, N_4) = (0, 0, 1, 2, 0), \\
+  q = 5 &\implies (N_0, N_1, N_2, N_3, N_4) = (0, 0, 4, 0, 1), \\
+  q = 7 &\implies (N_0, N_1, N_2, N_3, N_4) = (0, 2, 3, 0, 2).
+\end{align*}
+For every prime $q \ge 11$, one has $N_0(q) \ge \frac{q - 3 - 2\sqrt{q}}{4} > 0$, recovering Schinzel's incompleteness corollary~\cite[Corollary~1]{Schinzel1990} in the inert-maximal regime.
+\end{corollary}
+
+\begin{proof}
+Substituting $q = 3$ ($a_3 = 0$), $q = 5$ ($a_5 = -2$), and $q = 7$ ($a_7 = 0$) into Theorem~\ref{thm:CM_main}(3) gives the three displayed vectors, each with $N_0(q) = 0$. For $q \ge 11$, the lower bound $N_0(q) \ge (q - 3 - 2\sqrt{q})/4$ holds in all three congruence branches of Theorem~\ref{thm:CM_main}(3) (for $q \equiv 1 \pmod{4}$ via $|a_q| \le 2\sqrt{q}$, for $q \equiv 3 \pmod{8}$ trivially, and for $q \equiv 7 \pmod{8}$ since $2\sqrt{q} \ge 4$). Finally, $q - 3 - 2\sqrt{q} = (\sqrt{q} - 1)^2 - 4 > 0$ for all $q > 9$, so $N_0(q) \ge 1$ whenever $q \ge 11$.
+\end{proof}
+
+\begin{remark}[Relation to Earlier Exact Formulas and Bounds]\label{rem:literature}
+\leavevmode
+\begin{enumerate}
+  \item In the supersingular branch $q \equiv 3 \pmod{4}$, Lemma~\ref{lem:rank_equiv} shows that the hypotheses $\beta(q) = 2$ and $\rho_P(q) = q+1$ of Somer~\cite[Theorem~7(vii)--(viii), Theorem~8(v), Lemma~15]{Somer1990} are logically equivalent to Definition~\ref{def:admissible}. Thus Theorem~\ref{thm:CM_main}(3a) provides a unified character-sum alternative proof of Somer's linear image-cardinality formulas $(3q+3)/4$ and $(3q+7)/4$ and the exact vector $(N_0, \dots, N_4)$ already given by Somer and K\v{r}\'{\i}\v{z}ek~\cite[Theorem~2.4(i)--(ii)]{SomerKrizek2016}. Here the supersingularity of $E_1$ explains why the Frobenius-trace correction vanishes.
+  \item In the ordinary branch $q \equiv 1 \pmod{4}$ ($q \ge 5$), Lemma~\ref{lem:rank_equiv} likewise shows that the maximal-rank condition $\rho_P(q) = (q+1)/2$ is equivalent to Definition~\ref{def:admissible}. In this branch, Somer~\cite[Theorem~10(ii),(iv), p.~315]{Somer1990} established initial upper and lower bounds in terms of $\rho_P(q)$ (leaving the upper bound $q - 4$ open when $P \not\equiv \pm 1 \pmod{q}$ and $q \equiv 1, 9 \pmod{20}$), while Schinzel~\cite[Theorem, p.~349]{Schinzel1990} proved that the support set of attained multiplicities is $S(q) = \{0, 2, 4\}$ for $q > 7$. Incorporating Schinzel's result, Somer~\cite[Remark, eq.~(31), p.~467]{Somer1996} sharpened the bounds for $u(P, -1)$ with $\beta(q) = 4$ to
+  \[
+    4\bigl\lfloor(\rho + 3)/4\bigr\rfloor + 1 \le |\operatorname{Im}\Phi_P| \le 2\rho - 1 - 4c_5,
+  \]
+  where $c_5 = 1$ whenever $\rho = (q+1)/2$ and $q > 5$, giving an interval from $\frac{q}{2} + O(1)$ to $q - 4$. As summarized in Table~\ref{tab:literature_comparison} (Appendix~\ref{app:conventions}), the cited literature separates cleanly by output: Schinzel~\cite{Schinzel1990} fixes the frequency support $\{0, 2, 4\}$, Somer~\cite{Somer1990, Somer1996} gives $O(q)$-wide bounds on $|\operatorname{Im}\Phi_P|$, and the cited results of Somer and K\v{r}\'{\i}\v{z}ek~\cite[Theorem~2.1, Corollary~5.4]{SomerKrizek2015}, \cite[Theorem~2.1, Corollary~5.2]{SomerKrizek2016} establish identical distributions and multiplicative frequency transport across admissible $P$ without providing a closed-form evaluation of $(N_0, N_2, N_4)$. Theorem~\ref{thm:CM_main}(3b) supplies the exact closed-form evaluation of this common vector and of $|\operatorname{Im}\Phi_P|$ in terms of $a_q(E_1)$, showing why linear rank--period counting relations alone do not capture the Frobenius-trace correction without second-moment character-sum input.
+\end{enumerate}
+\end{remark}
+
+\subsection{Worked Examples, Audit Table, and Finite Computational Record}
+
+\begin{example}[Multi-Regime and Multi-Parameter Audit]\label{ex:audit}
+The four worked examples below are summarized in Table~\ref{tab:audit}.
+\begin{enumerate}
+  \item \textbf{$q = 7 \equiv 7 \pmod{8}$ ($P \in \{1, 3\}$):}
+  For $P_1 = 1$ ($\Delta(1) = 5$) and $P_2 = 3$ ($\Delta(3) = 13 \equiv 6 \pmod{7}$), both are admissible with $\pi_P(7) = 16$ and $\Delta(3)/\Delta(1) \equiv 4 = 2^2 \pmod{7}$ ($c = 2$, $c^{-1} \equiv 4 \pmod{7}$). For $P_1 = 1$, $\mathcal{S}_{0,1}(7) = \emptyset$, $\mathcal{S}_{1,1}(7) = \{3, 4\}$, $\mathcal{S}_{2,1}(7) = \{0, 2, 5\}$, $\mathcal{S}_{4,1}(7) = \{1, 6\}$; multiplying by $4 \pmod{7}$ gives $\mathcal{S}_{1,3}(7) = \{2, 5\}$, $\mathcal{S}_{2,3}(7) = \{0, 1, 6\}$, $\mathcal{S}_{4,3}(7) = \{3, 4\}$. In both cases $(N_0, \dots, N_4) = (0, 2, 3, 0, 2)$ and $|\operatorname{Im}\Phi_P| = 7$.
+
+  \item \textbf{$q = 11 \equiv 3 \pmod{8}$ ($P = 2$, Pell sequence):}
+  Here $\Delta(2) = 8$, $\chi_{11}(8) = -1$, and $\pi_2(11) = 24$. Direct enumeration gives $\mathcal{S}_{0,2}(11) = \{3, 8\}$, $\mathcal{S}_{1,2}(11) = \emptyset$, $\mathcal{S}_{2,2}(11) = \{0, 2, 5, 6, 9\}$, $\mathcal{S}_{3,2}(11) = \{4, 7\}$, $\mathcal{S}_{4,2}(11) = \{1, 10\}$, matching $(2, 0, 5, 2, 2)$, $|\operatorname{Im}\Phi_2| = 9$, and image-to-period ratio $9/24 = 3/8$.
+
+  \item \textbf{$q = 13 \equiv 1 \pmod{4}$ ($P \in \{1, 2, 4\}$; Character, Dilation, and Rank-Block Agreement):}
+  Here $a_{13}(E_1) = +6$ ($13 = 3^2 + 2^2$, $a = 3$), so Theorem~\ref{thm:CM_main}(3b) gives $(N_0, \dots, N_4) = (4, 0, 4, 0, 5)$ and $|\operatorname{Im}\Phi_P| = 9$.
+  \begin{itemize}
+    \item For $P = 1$ ($\Delta(1) = 5$, $\pi_1(13) = 28$):
+    \[
+      \mathcal{S}_{0,1}(13) = \{4, 6, 7, 9\}, \quad
+      \mathcal{S}_{2,1}(13) = \{2, 3, 10, 11\}, \quad
+      \mathcal{S}_{4,1}(13) = \{0, 1, 5, 8, 12\}.
+    \]
+    \item For $P = 2$ ($\Delta(2) = 8 \equiv 5^2 \Delta(1) \pmod{13}$): $c = 5$, $c^{-1} \equiv 8 \pmod{13}$ preserves each stratum setwise.
+    \item For $P = 4$ ($\Delta(4) = 20 \equiv 7 \equiv 2^2 \Delta(1) \pmod{13}$): $c = 2$ and $c^{-1} \equiv 7 \pmod{13}$. By Theorem~\ref{thm:dilation}, multiplying the $P = 1$ strata by $7 \pmod{13}$ yields
+    \[
+      \mathcal{S}_{0,4}(13) = \{2, 3, 10, 11\}, \quad
+      \mathcal{S}_{2,4}(13) = \{1, 5, 8, 12\}, \quad
+      \mathcal{S}_{4,4}(13) = \{0, 4, 6, 7, 9\}.
+    \]
+    Independently, by Proposition~\ref{prop:rank_scalar}, $\rho = 7$, $s = 5$ ($5^2 \equiv -1 \pmod{13}$), and the fundamental rank block is $(u_0, \dots, u_6) = (0, 1, 4, 4, 7, 6, 5)$. The three multiplicative cosets of $\langle 5 \rangle$ in $\mathbb{F}_{13}^{\times}$ are
+    \[
+      \langle 5 \rangle = \{1, 5, 8, 12\}, \qquad
+      2\langle 5 \rangle = \{2, 3, 10, 11\}, \qquad
+      4\langle 5 \rangle = \{4, 6, 7, 9\},
+    \]
+    which meet the rank block $2$, $0$, and $4$ times respectively (with $m_{13,4}(0) = \beta = 4$), reproducing $\mathcal{S}_{2,4}(13) = \langle 5 \rangle$, $\mathcal{S}_{0,4}(13) = 2\langle 5 \rangle$, and $\mathcal{S}_{4,4}(13) = \{0\} \cup 4\langle 5 \rangle$.
+  \end{itemize}
+
+  \item \textbf{$q = 17 \equiv 1 \pmod{4}$ ($P = 1$):}
+  Here $\Delta(1) = 5$, $\pi_1(17) = 36$, and $a_{17}(E_1) = +2$ ($17 = 1^2 + 4^2$, $a = 1$), giving $(N_0, \dots, N_4) = (4, 0, 8, 0, 5)$ and $|\operatorname{Im}\Phi_1| = 13$, with $\mathcal{S}_{0,1}(17) = \{6, 7, 10, 11\}$, $\mathcal{S}_{2,1}(17) = \{2, 3, 5, 8, 9, 12, 14, 15\}$, and $\mathcal{S}_{4,1}(17) = \{0, 1, 4, 13, 16\}$.
+\end{enumerate}
+\end{example}
+
+\begin{table}[tb]
+\centering
+\caption{Computational audit of selected admissible inert-maximal parameter pairs. Complete admissible sets: $q = 7$: $\{1, 3, 4, 6\}$; $q = 11$: $\{2, 5, 6, 9\}$; $q = 13$: $\{1, 2, 4, 9, 11, 12\}$; $q = 17$: $\{1, 5, 6, 11, 12, 16\}$. (Non-admissible pairs such as $(13, 3)$, where $\Delta \equiv 0 \pmod{13}$, are excluded.)}
+\label{tab:audit}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Prime $q$ & Regime & Tested $P$ & $\pi_P(q)$ & $a_q(E_1)$ & $(N_0, N_1, N_2, N_3, N_4)$ & $|\operatorname{Im}\Phi_P|$ \\
+\midrule
+$7$  & $7 \pmod{8}$ & $P = 1, 3$    & $16$ & $0$  & $(0, 2, 3, 0, 2)$ & $7$  \\
+$11$ & $3 \pmod{8}$ & $P = 2$       & $24$ & $0$  & $(2, 0, 5, 2, 2)$ & $9$  \\
+$13$ & $1 \pmod{4}$ & $P = 1, 2, 4$ & $28$ & $+6$ & $(4, 0, 4, 0, 5)$ & $9$  \\
+$17$ & $1 \pmod{4}$ & $P = 1$       & $36$ & $+2$ & $(4, 0, 8, 0, 5)$ & $13$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Finite Computational Verification Record]\label{rem:computational_record}
+{\sloppy
+All finite-range consistency checks across Sections~1--4 were executed by the unified exact-arithmetic verification suite \texttt{src/\allowbreak lucas\_\allowbreak orbit\_\allowbreak verifier.py} (release~\texttt{v1.0.0}, archived at Zenodo, DOI~\href{https://doi.org/10.5281/zenodo.25729176}{\texttt{10.5281/zenodo.25729176}}). The program runs on Python~3.10+ using the standard library alone, with optional \texttt{NumPy}/\texttt{Numba} acceleration and multiprocessing, and contrasts a direct first-return recurrence path (Path~A: direct iteration of $u_{n+1} = (Pu_n - Qu_{n-1}) \bmod q$ without divisor shortcuts, direct histograms, and direct rank/scalar extraction) against the closed-form theoretical identities (Path~B: $\mathbb{F}_{q^2}^{\times}$ root-order enumeration, Legendre tables, pointwise character formulas, dilation transport, quartic folding, inversion reciprocity, $K$-invariance, and elliptic/hyperelliptic Frobenius traces). Executed via \texttt{python3 src/\allowbreak lucas\_\allowbreak orbit\_\allowbreak verifier.py --cli --preset paper --out-dir data} (Python~3.10.16, NumPy~1.26.3, $7$~workers), the complete end-to-end audit finished in $20.14\,\mathrm{s}$ with status \texttt{PASS} and zero errors across all stages:
+\begin{enumerate}
+  \item \emph{Worked examples (Example~\ref{ex:audit} and Table~\ref{tab:audit}):} All $7$ tabulated pairs $(q, P)$ for $q \in \{7, 11, 13, 17\}$ and all $4$ complete admissible sets.
+  \item \emph{Primary $Q = -1$ audit ($3 \le q < 10{,}000$):} All $1{,}228$ odd primes and all $2{,}151{,}208$ admissible pairs $(q, P)$, with $5{,}420$ direct first-return orbits (exhaustive over every admissible $P$ and every $P \in \mathbb{F}_q$ for Lemma~\ref{lem:rank_equiv} when $q < 300$, plus reference and dilation-check orbits together with exact discriminant-ratio square checks for all remaining admissible pairs up to $10{,}000$; an \texttt{--exhaustive-\allowbreak all-P} flag is also provided), verifying Remark~\ref{rem:symplectic}, Proposition~\ref{prop:rank_scalar}, Lemma~\ref{lem:rank_equiv}, Theorems~\ref{thm:pointwise} and~\ref{thm:dilation}, Remark~\ref{rem:maximality_scope}, Lemma~\ref{lem:CM_folding}, Remark~\ref{rem:gauss}, Theorem~\ref{thm:CM_main}(3a)--(3b), Corollary~\ref{cor:complete_image} ($N_0 = 0 \iff q \in \{3, 5, 7\}$), and Lemma~\ref{lem:reciprocity} / Corollary~\ref{cor:square_shell_divisibility} for $q \equiv 1 \pmod{4}$.
+  \item \emph{Section~4 general-$Q$ audit ($5 \le q < 100$):} All $23$ primes, all $1{,}032$ nonzero determinants $Q \in \mathbb{F}_q^{\times}$, all $20{,}867$ inert-maximal triples $(q, Q, P)$ (including $8{,}555$ square-$Q$ triples tested for~\eqref{eq:inversion_reciprocity} and Corollary~\ref{cor:square_shell_divisibility}), the Binet rank--period ratio $\pi/\rho = d\gcd(2,k) \le 2d$ of Subsection~1.1, $1{,}395$ direct orbits, and all $27{,}340{,}010$ second-moment cross-terms~\eqref{eq:general_Q_cross} of Proposition~\ref{prop:general_Q}.
+  \item \emph{Section~4 order-$3$ audit ($q < 2{,}000$, $q \equiv 1 \pmod{3}$):} All $148$ primes ($70$ with $q \equiv 1 \pmod{12}$, $78$ with $q \equiv 7 \pmod{12}$), all $61{,}798$ admissible order-$3$ triples, and $1{,}966$ direct first-return orbits (exhaustive for $q < 300$ and representative per $Q$ on $300 < q < 2{,}000$), verifying Theorem~\ref{thm:order3}, the torsion congruence $a_q(E^{(3)}) \equiv q + 1 \pmod{8}$ (Remark~\ref{rem:nonCM_E3}), $K$-invariance, inversion reciprocity, and $N_0 = 0 \iff q \in \{7, 13, 19\}$.
+  \item \emph{Section~4 four-square-shell audit ($d = 4$, $q \equiv 1 \pmod{8}$, $q < 2{,}000$):} Exhaustive direct first-return verification across all $1{,}308$ admissible triples for the $12$ primes $q < 300$, full enumeration of all $3{,}804$ admissible triples below $500$ together with $16$ smallest-$P$ representative orbits on the $8$ primes $300 < q < 500$ ($1{,}324$ direct orbits in total, including $K$-invariance, inversion reciprocity, and direct evaluation of $(B, T)$), and verification of all elliptic/hyperelliptic trace reductions ($E_1$, $E^{(4)}$, $F$, $G/E_2$, and the scaling substitution $x = Q^{-1}u$), $8$-divisibility congruences, and complete-image primes $q \in \{17, 41, 73\}$ across all $68$ primes $q < 2{,}000$ (Proposition~\ref{prop:order4} and Corollary~\ref{cor:square_shell_divisibility}).
+\end{enumerate}
+As an empirical consistency check for Corollary~\ref{cor:sato_tate} (distinct from the unconditional proof), the empirical moments of $X_q^{(2)}$ on $q \equiv 1 \pmod{4}$ ($n = 609$) are $\mathbb{E}[(X_q^{(2)})^2] = 0.4930$ and $\mathbb{E}[(X_q^{(2)})^4] = 0.3665$ (arcsine values $0.5000$ and $0.3750$), while the empirical moments of $X_q^{(3)}$ on $q \equiv 1 \pmod{3}$ ($n = 148$) are $\mathbb{E}[(X_q^{(3)})^2] = 0.2514$ and $\mathbb{E}[(X_q^{(3)})^4] = 0.1247$ (Sato--Tate semicircle values $0.2500$ and $0.1250$). We emphasize that all finite computations provide independent consistency support and are entirely separate from the deductive proofs of Sections~1--4.}
+\end{remark}
+
+\section{General Determinants, Inversion Reciprocity, and Multi-Shell Stratifications}
+
+We extend the inert-maximal multi-shell character framework to general determinants $Q \in \mathbb{F}_q^{\times}$, establish a general pointwise inversion reciprocity in the square-shell regime $\chi_q(Q) = +1$, deduce complete closed-form stratifications in the three-shell ($\operatorname{ord}_{\mathbb{F}_q^{\times}}(Q) = 3$) and four-square-shell ($\operatorname{ord}_{\mathbb{F}_q^{\times}}(Q) = 4$, $q \equiv 1 \pmod{8}$) regimes, and derive the resulting contrast in asymptotic fluctuation laws.
+
+\subsection{Multi-Shell Framework and Inversion Reciprocity}
+
+\begin{proposition}[Existence, Multi-Shell Multiplicity, and Second-Moment Cross-Terms]\label{prop:general_Q}
+Let $q > 3$ be prime and $Q \in \mathbb{F}_q^{\times}$ have multiplicative order $d := \operatorname{ord}_{\mathbb{F}_q^{\times}}(Q)$. Consider the Lucas sequence $u_0 = 0$, $u_1 = 1$, $u_{n+1} = P u_n - Q u_{n-1}$ over $\mathbb{F}_q$ with discriminant $\Delta(P) := P^2 - 4Q$.
+\begin{enumerate}
+  \item There exist exactly
+  \[
+    \frac{\varphi\bigl(d(q+1)\bigr)}{2\varphi(d)}
+    = \begin{cases}
+      \varphi(q+1) & \text{if } d \text{ is even}, \\
+      \frac{1}{2}\varphi(q+1) & \text{if } d \text{ is odd}
+    \end{cases}
+  \]
+  parameters $P \in \mathbb{F}_q^{\times}$ (in particular, at least one) such that $\chi_q(\Delta(P)) = -1$ and the characteristic root $\alpha_{P,Q} := (P + \sqrt{\Delta(P)})/2 \in \mathbb{F}_{q^2}^{\times}$ has multiplicative order $d(q+1)$. We call these parameters \emph{inert-maximal for $(q, Q)$}.
+  \item For every such parameter $P$, the minimal period of $(u_n \bmod q)$ is $\pi_{P,Q}(q) = d(q+1)$, and the orbit exhausts the $d$ disjoint quadratic shells $x^2 - \Delta(P) y^2 = 4 Q^r$ ($0 \le r < d$). Writing $m_{q,P,Q}(y)$ for the number of occurrences of $y$ in one minimal period, we have for every $y \in \mathbb{F}_q$,
+  \begin{equation}\label{eq:general_Q_m}
+    m_{q,P,Q}(y) = d + \sum_{r=0}^{d-1} \chi_q\bigl(\Delta(P) y^2 + 4 Q^r\bigr) \in \{0, 1, \dots, 2d\}.
+  \end{equation}
+  In particular, for fixed $(q, Q)$, the multiplicity level sets of any two such parameters $P_1, P_2$ differ by a multiplicative dilation $y \mapsto c^{-1} y$ with $\Delta(P_2) = c^2 \Delta(P_1)$, so the multiplicity distribution is independent of $P$.
+  \item In the centered second moment of~\eqref{eq:general_Q_m}, each cross-term ($0 \le r < s < d$) evaluates to
+  \begin{equation}\label{eq:general_Q_cross}
+    S_{r,s}(q)
+    := \sum_{y \in \mathbb{F}_q} \chi_q\bigl((\Delta(P) y^2 + 4 Q^r)(\Delta(P) y^2 + 4 Q^s)\bigr)
+    = -1 + \chi_q(Q)^r\, a_q\bigl(\mathcal{L}_{Q^{s-r}}\bigr),
+  \end{equation}
+  where $\mathcal{L}_{\lambda} : w^2 = x(x+1)(x+\lambda)$ (nonsingular for $\lambda = Q^{s-r} \neq 1$) has Frobenius trace $a_q(\mathcal{L}_{\lambda}) := -\sum_{x \in \mathbb{F}_q} \chi_q\bigl(x(x+1)(x+\lambda)\bigr)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $N : \mathbb{F}_{q^2}^{\times} \to \mathbb{F}_q^{\times}$, $N(\alpha) = \alpha^{q+1}$, be the norm homomorphism, whose kernel $T$ has order $q+1$. The preimage $H := N^{-1}(\langle Q \rangle)$ is the unique subgroup of the cyclic group $\mathbb{F}_{q^2}^{\times}$ of order $d(q+1)$, hence contains $\varphi(d(q+1))$ generators of order $d(q+1)$. Because $N : H \to \langle Q \rangle$ is a surjective homomorphism of cyclic groups, it maps generators of $H$ onto the $\varphi(d)$ generators of $\langle Q \rangle$ with fibers of equal size (corresponding to the fibers of the surjection $(\mathbb{Z}/d(q+1)\mathbb{Z})^{\times} \to (\mathbb{Z}/d\mathbb{Z})^{\times}$). Thus exactly $\varphi(d(q+1))/\varphi(d)$ elements $\alpha \in \mathbb{F}_{q^2}^{\times}$ satisfy $\operatorname{ord}(\alpha) = d(q+1)$ and $N(\alpha) = Q$. None lies in $\mathbb{F}_q^{\times}$ because $d(q+1) > q - 1$. Setting $P := \alpha + \alpha^q \in \mathbb{F}_q$ yields the irreducible minimal polynomial $X^2 - P X + Q$ with $\chi_q(\Delta(P)) = -1$. Moreover, $P \neq 0$, since $P = 0$ would force $\alpha^2 = -Q$, whence $\alpha^{4d} = (-Q)^{2d} = 1$ and $d(q+1) \le 4d$, contradicting $q > 3$. The Frobenius conjugates $\{\alpha, \alpha^q\}$ determine the same trace $P$, and distinct conjugate pairs have distinct minimal polynomials and traces. Conversely, every inert-maximal $P \in \mathbb{F}_q^{\times}$ yields a Frobenius conjugate pair $\{\alpha_{P,Q}, \alpha_{P,Q}^q\}$ of order $d(q+1)$ and norm $\alpha_{P,Q}\alpha_{P,Q}^q = Q$. Hence there are exactly $\varphi(d(q+1))/(2\varphi(d))$ such parameters $P \in \mathbb{F}_q^{\times}$; since $\gcd(d, q+1)$ equals $1$ for $d$ odd and $2$ for $d$ even, this simplifies to the stated piecewise expression.
+
+(2) Since $N(\alpha_{P,Q}) = Q$ has order $d$, the cosets $N^{-1}(Q^r)$ ($0 \le r < d$) are pairwise disjoint and their union $H$ has cardinality $d(q+1) = \operatorname{ord}(\alpha_{P,Q})$, so $\langle \alpha_{P,Q} \rangle = \bigsqcup_{r=0}^{d-1} N^{-1}(Q^r)$. The bijection $\Psi(x,y) = (x + y\sqrt{\Delta(P)})/2$ maps the shells $x^2 - \Delta(P) y^2 = 4 Q^r$ onto $N^{-1}(Q^r)$ and satisfies $\Psi(v_n, u_n) = \alpha_{P,Q}^n$, where $v_n := \alpha_{P,Q}^n + \alpha_{P,Q}^{qn}$ denotes the companion Lucas sequence of the second kind associated with $(P, Q)$. Since $\alpha_{P,Q} + \alpha_{P,Q}^q = P$, Binet's formula gives
+\[
+  2u_{n+1} - P u_n
+  = \frac{(2\alpha_{P,Q} - P)\alpha_{P,Q}^n - (2\alpha_{P,Q}^q - P)\alpha_{P,Q}^{qn}}{\alpha_{P,Q} - \alpha_{P,Q}^q}
+  = \alpha_{P,Q}^n + \alpha_{P,Q}^{qn} = v_n
+\]
+for all $n \ge 0$. A period of $(u_n)$ is therefore a period of $(v_n, u_n)$, and conversely; applying $\Psi$ gives $\pi_{P,Q}(q) = \operatorname{ord}(\alpha_{P,Q}) = d(q+1)$. Counting the $x$-solutions on each shell gives~\eqref{eq:general_Q_m}, and replacing $y$ by $cy$ as in Theorem~\ref{thm:dilation} proves dilation equivalence in $P$.
+
+(3) Setting $t = y^2$ in $S_{r,s}(q)$ with $\Delta := \Delta(P)$ gives
+\[
+  S_{r,s}(q)
+  = \sum_{t \in \mathbb{F}_q} \chi_q\bigl((\Delta t + 4Q^r)(\Delta t + 4Q^s)\bigr)
+  + \sum_{t \in \mathbb{F}_q} \chi_q\bigl(t(\Delta t + 4Q^r)(\Delta t + 4Q^s)\bigr).
+\]
+Because $Q^r \neq Q^s$, the quadratic $(\Delta t + 4Q^r)(\Delta t + 4Q^s)$ has nonzero discriminant $16\Delta^2(Q^r - Q^s)^2$, so completing the square and applying the identity in the proof of Lemma~\ref{lem:CM_folding}(1) shows that the first sum equals $-\chi_q(\Delta^2) = -1$. Substituting $t = \frac{4Q^r}{\Delta} x$ in the second sum gives
+\[
+  t(\Delta t + 4Q^r)(\Delta t + 4Q^s)
+  = \frac{64 Q^{3r}}{\Delta}\, x(x+1)(x + Q^{s-r}),
+\]
+and since $\chi_q(64 Q^{3r}/\Delta) = -\chi_q(Q)^r$, we obtain~\eqref{eq:general_Q_cross}.
+\end{proof}
+
+We note that the parameter count $\varphi(d(q+1))/(2\varphi(d))$ in Part~(1) agrees with Somer's period-counting formula for irreducible second-order recurrences with fixed constant term $Q$ cited in~\cite[p.~268]{Muller1999}; the norm-fiber proof is included for self-containedness. The cutoff $q > 3$ is uniform in $Q$ (at $q = 3$, $Q = 1$, elements $\alpha$ of norm $1$ and order $4$ satisfy $\alpha^3 = -\alpha$, so their only trace parameter is $P = 0$, whereas $Q = -1$ is covered by Proposition~\ref{prop:rank_scalar}). Equation~\eqref{eq:general_Q_m} is consistent with the general upper bound $2d$ of Niederreiter--Schinzel--Somer~\cite{NiederreiterSchinzelSomer1991} and the single-shell case $Q = +1$ ($d = 1$) of Somer~\cite{Somer1991}.
+
+When every element of the shell group $\langle Q \rangle$ is a quadratic residue modulo $q$, the multi-shell formula~\eqref{eq:general_Q_m} obeys a pointwise inversion symmetry that pairs complementary multiplicity strata.
+
+\begin{lemma}[Pointwise Inversion Reciprocity for Square Shells]\label{lem:reciprocity}
+Under the hypotheses of Proposition~\ref{prop:general_Q}, assume that $\chi_q(Q) = +1$ (which holds automatically whenever $d$ is odd, and for even $d$ whenever $2d \mid (q-1)$). Write $\Delta := \Delta(P)$ and $N_j := \#\{y \in \mathbb{F}_q : m_{q,P,Q}(y) = j\}$ ($0 \le j \le 2d$). Then:
+\begin{enumerate}
+  \item $m_{q,P,Q}(0) = 2d$, and for every $y \in \mathbb{F}_q^{\times}$,
+  \begin{equation}\label{eq:inversion_reciprocity}
+    m_{q,P,Q}(y) + m_{q,P,Q}\!\left(\frac{4}{\Delta y}\right) = 2d.
+  \end{equation}
+  \item The involution $y \mapsto \frac{4}{\Delta y}$ on $\mathbb{F}_q^{\times}$ has no fixed points. Consequently,
+  \[
+    N_{2d} = N_0 + 1, \qquad N_j = N_{2d - j} \quad (1 \le j \le 2d - 1),
+  \]
+  and $N_d$ is even.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $H := \langle Q \rangle$. Since $\chi_q(Q) = +1$, we have $\chi_q(h) = +1$ for every $h \in H$, so~\eqref{eq:general_Q_m} at $y = 0$ gives $m_{q,P,Q}(0) = d + \sum_{h \in H} \chi_q(4h) = 2d$. Now fix $y \in \mathbb{F}_q^{\times}$ and put $y' := \frac{4}{\Delta y}$ and $t := \frac{\Delta y^2}{4} \in \mathbb{F}_q^{\times}$. Then $\chi_q(t) = \chi_q(\Delta) = -1$ and $\frac{\Delta (y')^2}{4} = t^{-1}$. For every $h \in H$, the identity $t^{-1} + h = t^{-1} h (t + h^{-1})$ gives
+\[
+  \chi_q(\Delta (y')^2 + 4h) = \chi_q(t^{-1} + h) = \chi_q(t^{-1})\chi_q(h)\chi_q(t + h^{-1}) = -\chi_q(\Delta y^2 + 4h^{-1}),
+\]
+valid also when $t + h^{-1} = 0$ (where both sides vanish). Summing over $h \in H$ (as $h \mapsto h^{-1}$ permutes $H$) and adding~\eqref{eq:general_Q_m} at $y$ and $y'$ yields~\eqref{eq:inversion_reciprocity}. A fixed point $y = \frac{4}{\Delta y}$ would satisfy $\Delta y^2 = 4$, contradicting $\chi_q(\Delta) = -1$. Thus $y \mapsto \frac{4}{\Delta y}$ pairs $\{y \in \mathbb{F}_q^{\times} : m_{q,P,Q}(y) = j\}$ bijectively with $\{y \in \mathbb{F}_q^{\times} : m_{q,P,Q}(y) = 2d - j\}$ for every $0 \le j \le 2d$ and acts without fixed points on the middle stratum $j = d$. Accounting for $y = 0$ (which lies in stratum $2d$) proves Part~(2).
+\end{proof}
+
+\begin{corollary}[Divisibility of Square-Shell Strata]\label{cor:square_shell_divisibility}
+Under the hypotheses of Lemma~\ref{lem:reciprocity}, define the subgroup
+\[
+  K := \{a \in \mathbb{F}_q^{\times} : a^2 \in \langle Q \rangle\} \le \mathbb{F}_q^{\times}.
+\]
+Then $|K| = 2d$ and $m_{q,P,Q}(ay) = m_{q,P,Q}(y)$ for all $a \in K$ and $y \in \mathbb{F}_q$. Consequently,
+\[
+  N_j \equiv 0 \pmod{2d} \quad (0 \le j < 2d),
+  \qquad
+  N_{2d} \equiv 1 \pmod{2d}.
+\]
+\end{corollary}
+
+\begin{proof}
+Since $\chi_q(Q) = +1$, every element of $\langle Q \rangle$ is a nonzero square in $\mathbb{F}_q^{\times}$ and therefore has exactly two square roots in $\mathbb{F}_q^{\times}$; hence $|K| = 2|\langle Q \rangle| = 2d$. For any $a \in K$ and $h \in \langle Q \rangle$, we have $a^2 \in \langle Q \rangle$ and $\chi_q(a^2) = +1$, so
+\[
+  \chi_q(\Delta a^2 y^2 + 4h) = \chi_q(a^2)\chi_q(\Delta y^2 + 4 a^{-2} h) = \chi_q(\Delta y^2 + 4 a^{-2} h).
+\]
+Because $h \mapsto a^{-2} h$ permutes $\langle Q \rangle$, summing over $h \in \langle Q \rangle$ in~\eqref{eq:general_Q_m} proves $m_{q,P,Q}(ay) = m_{q,P,Q}(y)$ for every $y \in \mathbb{F}_q$. The multiplicative action of $K$ on $\mathbb{F}_q^{\times}$ is free, so every stratum restricted to $\mathbb{F}_q^{\times}$ is a disjoint union of $K$-orbits of size $2d$. Accounting for $m_{q,P,Q}(0) = 2d$ (Lemma~\ref{lem:reciprocity}(1)) yields the stated congruences.
+\end{proof}
+
+Notice that for $Q = -1$ ($d = 2$), the condition $\chi_q(-1) = +1$ is precisely $q \equiv 1 \pmod{4}$, explaining both why $N_4 = N_0 + 1$ and $N_1 = N_3$ hold in Theorem~\ref{thm:CM_main}(3b) and why this symmetry breaks in the supersingular branch $q \equiv 3 \pmod{4}$. Similarly, Corollary~\ref{cor:square_shell_divisibility} provides an immediate structural consistency check across all square-shell regimes ($4 \mid N_j$ for $0 \le j < 4$ when $d = 2$, $6 \mid N_j$ for $0 \le j < 6$ when $d = 3$, and $8 \mid N_j$ for $0 \le j < 8$ when $d = 4$, with $N_{2d} \equiv 1 \pmod{2d}$ in each case).
+
+\subsection{Exact Three-Shell Stratification and Asymptotic Fluctuation Laws}
+
+For general $d \ge 3$, two obstructions typically arise: the cross-terms~\eqref{eq:general_Q_cross} involve traces across potentially non-isomorphic curves $\mathcal{L}_{Q^{s-r}}$ (for example, $\mathcal{L}_{-1}$ and $\mathcal{L}_2$ are isomorphic to $E_1$, whereas $\mathcal{L}_{1/2}$ is its quadratic twist by $2$ with trace $\chi_q(2)a_q(E_1)$), and the first two moments alone do not determine $(N_0, \dots, N_{2d})$ (cf.~\cite[p.~350]{Schinzel1990}). When $d = 3$, both obstructions disappear simultaneously: every cross-term collapses to the trace of a single fixed elliptic curve over $\mathbb{Q}$, and Lemma~\ref{lem:reciprocity} supplies the missing linear relations.
+
+\begin{theorem}[Exact Multiplicity Distribution for $\operatorname{ord}_{\mathbb{F}_q^{\times}}(Q) = 3$]\label{thm:order3}
+Let $q \equiv 1 \pmod{3}$ be prime, let $Q \in \mathbb{F}_q^{\times}$ have multiplicative order $3$, and let $P \in \mathbb{F}_q^{\times}$ be an inert-maximal parameter for $(q, Q)$ in the sense of Proposition~\ref{prop:general_Q}(1) (exact count $\varphi(q+1)/2 \ge 2$). Consider the fixed elliptic curve
+\[
+  E^{(3)} : w^2 = x^3 - x^2 + x
+\]
+with Frobenius trace $A := a_q(E^{(3)}) = -\sum_{x \in \mathbb{F}_q} \chi_q(x^3 - x^2 + x)$, and set $\varepsilon := 1$ if $q \equiv 7 \pmod{12}$ and $\varepsilon := 0$ if $q \equiv 1 \pmod{12}$. Then the stratum cardinalities $N_j := \#\{y \in \mathbb{F}_q : m_{q,P,Q}(y) = j\}$ ($0 \le j \le 6$) are independent of both $P$ and the choice of element $Q$ of order $3$, and satisfy the unified formulas
+\begin{align}
+  N_0 &= \frac{q + 3A - 7}{8}, & N_6 &= N_0 + 1 = \frac{q + 3A + 1}{8}, \label{eq:d3_N0_N6}\\
+  N_2 &= N_4 = \frac{3(q + 1 - A) - 24\varepsilon}{8}, & N_3 &= 6\varepsilon, \qquad N_1 = N_5 = 0. \label{eq:d3_N2_N4}
+\end{align}
+Explicitly across the two congruence classes modulo $12$ (with $N_1 = N_5 = 0$, $N_4 = N_2$, and $N_6 = N_0 + 1$):
+\begin{align*}
+  q \equiv 1 \pmod{12} &\implies
+    N_0 = \frac{q + 3A - 7}{8}, \quad
+    N_2 = N_4 = \frac{3(q + 1 - A)}{8}, \quad
+    N_3 = 0, \\
+  q \equiv 7 \pmod{12} &\implies
+    N_0 = \frac{q + 3A - 7}{8}, \quad
+    N_2 = N_4 = \frac{3(q - 7 - A)}{8}, \quad
+    N_3 = 6.
+\end{align*}
+Writing $\Phi_{P,Q}(n) := u_n \bmod q$, the orbit image cardinality and image-to-period ratio satisfy
+\begin{equation}\label{eq:d3_image}
+  |\operatorname{Im}\Phi_{P,Q}| = \frac{7q + 7 - 3A}{8},
+  \qquad
+  \frac{|\operatorname{Im}\Phi_{P,Q}|}{3(q+1)} = \frac{7}{24} - \frac{A}{8(q+1)},
+\end{equation}
+and $\bigl|\,|\operatorname{Im}\Phi_{P,Q}| - \frac{7q}{8}\,\bigr| \le \frac{7 + 6\sqrt{q}}{8}$. Moreover, $\Phi_{P,Q}$ is surjective onto $\mathbb{F}_q$ ($N_0 = 0$) if and only if $q \in \{7, 13, 19\}$.
+\end{theorem}
+
+\begin{proof}
+Since $q \equiv 1 \pmod{3}$ is odd, we have $q \equiv 1 \pmod{6}$ and $q \ge 7$. Because $Q^3 = 1$ and $Q \neq 1$, we have $Q^2 + Q + 1 = 0$ and $Q = (Q^2)^2$ (equivalently, $3 \mid (q-1)/2$, so $\chi_q(Q) = Q^{(q-1)/2} = 1$), hence $\chi_q(Q) = +1$ holds automatically. Write $\Delta := \Delta(P) = P^2 - 4Q$, $C_r(y) := \chi_q(\Delta y^2 + 4Q^r)$ for $r \in \{0, 1, 2\}$, and $D(y) := m_{q,P,Q}(y) - 3 = C_0(y) + C_1(y) + C_2(y)$ by~\eqref{eq:general_Q_m}.
+
+\emph{Step 1 (Exceptional fibers and odd strata).}
+Since $1, Q, Q^2$ are distinct, at most one of $\Delta y^2 + 4Q^r$ vanishes at any $y \in \mathbb{F}_q$. Now $\Delta y^2 + 4Q^r = 0 \iff y^2 = -4Q^r/\Delta$, with $\chi_q(-4Q^r/\Delta) = \chi_q(-1)\chi_q(\Delta) = -\chi_q(-1)$. If $q \equiv 1 \pmod{12}$ ($\varepsilon = 0$), no root exists, so $C_r(y) \in \{\pm 1\}$ everywhere and $N_1 = N_3 = N_5 = 0$. If $q \equiv 7 \pmod{12}$ ($\varepsilon = 1$), each shell contributes two distinct roots $\pm y_r \in \mathbb{F}_q^{\times}$, giving $6$ exceptional fibers in total. At $y = \pm y_r$, we have $C_r(\pm y_r) = 0$ and the remaining two terms are $\chi_q\bigl(4Q^r(Q - 1)\bigr)$ and $\chi_q\bigl(4Q^r(Q^2 - 1)\bigr)$. From $Q^2 - 1 = Q^2 - Q^3 = -Q^2(Q - 1)$ and $\chi_q(-1) = -1$, we obtain $\chi_q(Q^2 - 1) = -\chi_q(Q - 1)$, whence $D(\pm y_r) = 0$ and $m_{q,P,Q}(\pm y_r) = 3$. Outside these $6\varepsilon$ points, $C_r(y) \in \{\pm 1\}$ forces $m_{q,P,Q}(y) \in \{0, 2, 4, 6\}$. Hence $N_1 = N_5 = 0$ and $N_3 = 6\varepsilon$.
+
+\emph{Step 2 (Collapse of cross-terms to $E^{(3)}$).}
+Substituting $x = Q^2 u$ (a bijection on $\mathbb{F}_q$) into $\mathcal{L}_Q$ and using $Q^3 = 1$ and $1 + Q^2 = -Q$ yields
+\[
+  x(x+1)(x+Q)
+  = Q^2 u(Q^2 u + 1)(Q^2 u + Q)
+  = Q^2 u\bigl(Q u^2 + (1 + Q^2)u + Q\bigr)
+  = Q^3 u(u^2 - u + 1)
+  = u^3 - u^2 + u.
+\]
+Hence $a_q(\mathcal{L}_Q) = A$, and replacing $Q$ by $Q^2$ (using $x = Q u$) gives $a_q(\mathcal{L}_{Q^2}) = A$ as well. Since $\chi_q(Q) = +1$, Proposition~\ref{prop:general_Q}(3) evaluates all three cross-terms equally to $S_{0,1}(q) = S_{0,2}(q) = S_{1,2}(q) = -1 + A$.
+
+\emph{Step 3 (Inversion reciprocity and second moment).}
+By Lemma~\ref{lem:reciprocity}(2), $N_6 = N_0 + 1$ and $N_4 = N_2$. The zeroth-moment count $\sum_{j=0}^{6} N_j = q$ therefore becomes
+\begin{equation}\label{eq:d3_M0}
+  (2N_0 + 1) + 2N_2 = q - 6\varepsilon.
+\end{equation}
+Evaluating the centered second moment $M_2 := \sum_{y \in \mathbb{F}_q} D(y)^2$ both by strata and by expanding $(C_0 + C_1 + C_2)^2$ (with $\sum_y C_r(y)^2 = q - 2\varepsilon$) gives
+\begin{equation}\label{eq:d3_M2}
+  9(2N_0 + 1) + 2N_2 = 3(q - 2\varepsilon) + 2 \cdot 3(-1 + A) = 3q - 6\varepsilon - 6 + 6A.
+\end{equation}
+Subtracting~\eqref{eq:d3_M0} from~\eqref{eq:d3_M2} yields $8(2N_0 + 1) = 2q - 6 + 6A$, hence $N_0 = (q + 3A - 7)/8$ and $N_6 = N_0 + 1 = (q + 3A + 1)/8$. Substituting $N_0$ into~\eqref{eq:d3_M0} gives~\eqref{eq:d3_N2_N4} and the two explicit congruence branches. Finally, $|\operatorname{Im}\Phi_{P,Q}| = q - N_0$ gives~\eqref{eq:d3_image}, and since $E^{(3)} \cong \mathcal{L}_Q$ is nonsingular over $\mathbb{F}_q$ by Proposition~\ref{prop:general_Q}(3), Hasse's bound $|A| \le 2\sqrt{q}$ yields the deviation estimate.
+
+For surjectivity, Hasse's bound gives $q + 3A - 7 \ge q - 6\sqrt{q} - 7 = (\sqrt{q} - 7)(\sqrt{q} + 1) > 0$ for all $q > 49$, so $N_0 \ge 1$ whenever $q > 49$. Direct evaluation of $A = -\sum_{x \in \mathbb{F}_q} \chi_q(x^3 - x^2 + x)$ at the six primes $q \le 49$ with $q \equiv 1 \pmod{3}$ gives:
+\[
+  (q, A, N_0) \in \bigl\{(7, 0, 0),\, (13, -2, 0),\, (19, -4, 0),\, (31, 8, 6),\, (37, 6, 6),\, (43, 4, 6)\bigr\},
+\]
+confirming that $N_0 = 0 \iff q \in \{7, 13, 19\}$.
+\end{proof}
+
+\begin{remark}[Arithmetic Invariants, Non-CM Property, Conductor, and Integrality for $E^{(3)}$]\label{rem:nonCM_E3}
+For the Weierstrass model $E^{(3)} : w^2 = x^3 - x^2 + x$ over $\mathbb{Q}$ ($a_1 = a_3 = a_6 = 0$, $a_2 = -1$, $a_4 = 1$), the standard invariants are
+\[
+  b_2 = -4, \quad b_4 = 2, \quad b_6 = 0, \quad b_8 = -1, \quad c_4 = -32, \quad c_6 = -224, \quad \Delta_{E^{(3)}} = -48 = -2^4 \cdot 3,
+\]
+giving $j$-invariant
+\[
+  j\bigl(E^{(3)}\bigr) = \frac{c_4^3}{\Delta_{E^{(3)}}} = \frac{-32768}{-48} = \frac{2048}{3} \notin \mathbb{Z}.
+\]
+Because every elliptic curve over $\mathbb{Q}$ with complex multiplication has integral $j$-invariant, $E^{(3)}$ is non-CM over $\overline{\mathbb{Q}}$. Moreover, its conductor is $N = 24 = 2^3 \cdot 3$: at $p = 3$ we have $v_3(\Delta) = 1$ and $3 \nmid c_4$, giving multiplicative reduction of Kodaira type~$\mathrm{I}_1$ ($f_3 = 1$); at $p = 2$, shifting $(x, w) = (X + 1, W + 1)$ yields the integral model $W^2 + 2W = X^3 + 2X^2 + 2X$ with $a_6' = 0$ and $b_8' = 4$ ($v_2(b_8') = 2 < 3$), so Tate's algorithm terminates at Kodaira type~$\mathrm{III}$ ($m = 2$ geometric components), giving $f_2 = v_2(\Delta) - (m - 1) = 3$ by Ogg's formula. (In particular, $E^{(3)}$ lies in Cremona/LMFDB isogeny class \texttt{24a}, attached to the unique weight-$2$ cuspidal newform $\eta(2z)\eta(4z)\eta(6z)\eta(12z)$ of level~$24$.) Hence $E^{(3)}$ has good reduction at every prime $q \ge 5$, in particular at all primes $q \equiv 1 \pmod{3}$, and unlike $E_1$ its Frobenius trace $a_q(E^{(3)})$ does not vanish identically for $q \equiv 7 \pmod{12}$ (e.g.\ $a_7(E^{(3)}) = 0$ gives $(0, 0, 0, 6, 0, 0, 1)$, $a_{13}(E^{(3)}) = -2$ gives $(0, 0, 6, 0, 6, 0, 1)$, $a_{19}(E^{(3)}) = -4$ gives $(0, 0, 6, 6, 6, 0, 1)$, and the first non-surjective prime $q = 31 \equiv 7 \pmod{12}$ with $Q \in \{5, 25\}$ has $a_{31}(E^{(3)}) = +8$, giving $(N_0, \dots, N_6) = (6, 0, 6, 6, 6, 0, 7)$ and $|\operatorname{Im}\Phi_{P,Q}| = 25$).
+
+Integrality of the denominators~$8$ in~\eqref{eq:d3_N0_N6}--\eqref{eq:d3_N2_N4} also has an elementary torsion explanation: the rational point $(1, 1) \in E^{(3)}(\mathbb{Q})$ has tangent line $w = x$, which meets $E^{(3)}$ at $x(x-1)^2 = 0$, so $2(1, 1) = (0, 0)$ and $(1, 1)$ has exact order~$4$. Whenever $q \equiv 1 \pmod{3}$, the factor $x^2 - x + 1$ splits in $\mathbb{F}_q$ into two distinct roots $\zeta_6, \zeta_6^{-1}$, supplying an independent $2$-torsion point $(\zeta_6, 0) \in E^{(3)}(\mathbb{F}_q)$. Thus $\langle (1, 1), (\zeta_6, 0) \rangle \cong \mathbb{Z}/4\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z} \le E^{(3)}(\mathbb{F}_q)$, forcing $8 \mid \#E^{(3)}(\mathbb{F}_q) = q + 1 - A$, i.e.,
+\[
+  a_q(E^{(3)}) \equiv q + 1 \pmod{8} \qquad \text{for every prime } q \equiv 1 \pmod{3}.
+\]
+Consequently $q + 3A - 7 \equiv 4(q - 1) \equiv 0 \pmod{8}$ (since $q$ is odd) and $3(q + 1 - A) \equiv 0 \pmod{8}$, so every formula in~\eqref{eq:d3_N0_N6}--\eqref{eq:d3_N2_N4} is automatically integral.
+\end{remark}
+
+This transition from a CM elliptic curve ($E_1$) to a non-CM elliptic curve ($E^{(3)}$) produces an unconditional qualitative change in the limiting distribution of the $\sqrt{q}$-scale image fluctuations. To state this precisely, recall that for an infinite set of primes $\mathcal{Q}$ and a sequence of real numbers $(X_q)_{q \in \mathcal{Q}} \subset [-1, 1]$, we say that $X_q$ is \emph{equidistributed on $[-1, 1]$ with respect to a Borel probability measure $\mu$} as $q \to \infty$ through $\mathcal{Q}$ if the empirical measures
+\[
+  \mu_T := \frac{1}{\#\{q \in \mathcal{Q} : q \le T\}} \sum_{\substack{q \in \mathcal{Q} \\ q \le T}} \delta_{X_q}
+\]
+converge weakly to $\mu$ as $T \to \infty$ (equivalently, $\frac{1}{\#\{q \in \mathcal{Q} : q \le T\}}\sum_{q \in \mathcal{Q},\, q \le T} f(X_q) \to \int_{-1}^{1} f\,d\mu$ for every continuous function $f \in C([-1, 1])$).
+
+\begin{corollary}[Asymptotic Image-Fluctuation Laws: CM Arcsine vs.\ Non-CM Sato--Tate]\label{cor:sato_tate}
+Define the normalized image-size fluctuations in the two-shell ($Q = -1$) and three-shell ($\operatorname{ord}_{\mathbb{F}_q^{\times}}(Q) = 3$) inert-maximal regimes by
+\begin{align*}
+  X_q^{(2)} &:= \frac{|\operatorname{Im}\Phi_P| - \frac{3q+3}{4}}{\frac{1}{2}\sqrt{q}} \in [-1, 1] \qquad (q \ge 3), \\
+  X_q^{(3)} &:= \frac{|\operatorname{Im}\Phi_{P,Q}| - \frac{7q+7}{8}}{\frac{3}{4}\sqrt{q}} \in [-1, 1] \qquad (q \equiv 1 \pmod{3}),
+\end{align*}
+which depend only on $q$ by Theorems~\ref{thm:CM_main} and~\ref{thm:order3}. Then unconditionally:
+\begin{enumerate}
+  \item As $q \to \infty$ through primes $q \equiv 1 \pmod{4}$, $X_q^{(2)}$ is equidistributed on $[-1, 1]$ with respect to the arcsine measure $\frac{1}{\pi\sqrt{1 - t^2}}\,dt$; over all odd primes $q$, $X_q^{(2)}$ is equidistributed with respect to the CM mixture measure
+  \[
+    \mu_{\mathrm{CM}} := \frac{1}{2}\,\delta_0 + \frac{1}{2\pi\sqrt{1 - t^2}}\,dt.
+  \]
+  \item As $q \to \infty$ through primes $q \equiv 1 \pmod{3}$ (and separately through each congruence class $q \equiv 1 \pmod{12}$ and $q \equiv 7 \pmod{12}$), $X_q^{(3)}$ is equidistributed on $[-1, 1]$ with respect to the Sato--Tate semicircle measure
+  \[
+    \mu_{\mathrm{ST}} := \frac{2}{\pi}\sqrt{1 - t^2}\,dt.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) By Theorem~\ref{thm:CM_main}(3), $X_q^{(2)} = 0$ if $q \equiv 3 \pmod{8}$, $X_q^{(2)} = 2/\sqrt{q} \to 0$ if $q \equiv 7 \pmod{8}$, and $X_q^{(2)} = -a_q(E_1)/(2\sqrt{q}) = -a/\sqrt{q}$ if $q \equiv 1 \pmod{4}$, where $q = a^2 + b^2$ is the primary Gaussian representation of Remark~\ref{rem:gauss}. Since $b$ is even, both $\pi_q = a + bi$ and $\bar{\pi}_q = a - bi$ are primary Gaussian primes ($\equiv 1 \pmod{2+2i}$) with identical real part $a$. By Hecke's equidistribution theorem for Gaussian primes~\cite{Hecke1920}, the angles $\phi_q := \arg(a + bi) \in (0, \pi)$ ($b > 0$) are uniformly distributed on $[0, \pi]$ as $q \to \infty$ through $q \equiv 1 \pmod{4}$. Pushing forward $\frac{1}{\pi}\,d\phi$ along $t = -\cos\phi$ gives $\frac{1}{\pi\sqrt{1 - t^2}}\,dt$ on $[-1, 1]$. Combining with the density-$1/2$ set of primes $q \equiv 3 \pmod{4}$ (where $X_q^{(2)} \to 0$) yields weak convergence to $\mu_{\mathrm{CM}}$.
+
+(2) By~\eqref{eq:d3_image}, $X_q^{(3)} = -a_q(E^{(3)})/(2\sqrt{q}) = -\cos\theta_q$, where $a_q(E^{(3)}) = 2\sqrt{q}\cos\theta_q$ ($\theta_q \in [0, \pi]$). Because $E^{(3)}/\mathbb{Q}$ is an elliptic curve without complex multiplication (Remark~\ref{rem:nonCM_E3}), it corresponds by modularity~\cite{BreuilConradDiamondTaylor2001} to a non-CM, regular algebraic, cuspidal automorphic representation $\pi$ of $\mathrm{GL}_2(\mathbb{A}_{\mathbb{Q}})$ of conductor $24$, taken in its unitary normalization (trivial central character, so that the Satake parameters at good primes $q \nmid 6$ are $e^{\pm i\theta_q}$ on the unit circle, matching conjugacy classes in $\mathrm{SU}(2)$). By Newton and Thorne~\cite[Theorem~A]{NewtonThorne2021}, every symmetric power $\operatorname{Sym}^n\pi$ ($n \ge 1$) is a cuspidal automorphic representation of $\mathrm{GL}_{n+1}(\mathbb{A}_{\mathbb{Q}})$. Fix $m \in \{3, 12\}$ and consider the compact group $G := \mathrm{SU}(2) \times (\mathbb{Z}/m\mathbb{Z})^{\times}$, whose nontrivial irreducible representations are $\operatorname{Sym}^n(\mathrm{std}) \boxtimes \chi$ with either $n \ge 1$ and $\chi \in \widehat{(\mathbb{Z}/m\mathbb{Z})^{\times}}$, or $n = 0$ and $\chi \neq \mathbf{1}$. We use the unitary (analytic) normalization of $L$-functions throughout, so that the Euler products under consideration converge absolutely in the half-plane $\operatorname{Re}(s) > 1$. For $n = 0$ and $\chi \neq \mathbf{1}$, the associated $L$-function agrees up to finitely many Euler factors with the Dirichlet $L$-function $L(s, \chi)$, which is holomorphic and non-vanishing on $\operatorname{Re}(s) \ge 1$. For $n \ge 1$ and any Dirichlet character $\chi$ modulo $m$, the twist $(\operatorname{Sym}^n\pi) \otimes \chi$ remains cuspidal on $\mathrm{GL}_{n+1}(\mathbb{A}_{\mathbb{Q}})$ ($n+1 \ge 2$), so its unitarily normalized $L$-function $L(s, \operatorname{Sym}^n\pi \otimes \chi)$ is entire and non-vanishing on $\operatorname{Re}(s) \ge 1$ by Jacquet and Shalika~\cite{JacquetShalika1976}. Since all primes of bad reduction of $E^{(3)}$ and ramification of $\chi$ divide $6m$, Serre's equidistribution criterion~\cite[Chapter~I, Appendix, Theorem~2]{Serre1968} implies that the Frobenius classes $\bigl(\operatorname{diag}(e^{i\theta_q}, e^{-i\theta_q}),\, q \bmod m\bigr)$ ($q \nmid 6m$) are equidistributed in the space of conjugacy classes of $G$ with respect to the product of $\frac{2}{\pi}\sin^2\theta\,d\theta$ and the uniform measure on $(\mathbb{Z}/m\mathbb{Z})^{\times}$ (equivalently, $\frac{1}{\pi_{r,m}(T)}\sum_{q \le T,\, q \equiv r\,(m)} U_n(\cos\theta_q) \to 0$ for every Chebyshev polynomial $U_n$ of the second kind with $n \ge 1$). Conditioning on any fixed residue class $q \equiv r \pmod{m}$ (in particular $q \equiv 1 \pmod{3}$, or $q \equiv 1, 7 \pmod{12}$) and pushing forward along $t = -\cos\theta$ yields weak convergence to $\mu_{\mathrm{ST}}$.
+\end{proof}
+
+\subsection{Exact Stratification for Four Square Shells and Higher Orders}
+
+In the square-shell regime $\chi_q(Q) = +1$ of order $d = 4$ (which requires $2d = 8 \mid (q - 1)$, i.e., $q \equiv 1 \pmod{8}$), all odd strata vanish and inversion reciprocity (Lemma~\ref{lem:reciprocity}) leaves three even-stratum counts to determine---$N_0$ (with $N_8 = N_0 + 1$), $N_2$ (with $N_6 = N_2$), and $N_4$---subject to the total-count relation. Pairing the pairwise shell correlation sum with a single four-shell correlation then determines these counts directly in closed form without expanding the full fourth moment.
+
+\begin{proposition}[Exact Stratification for Four Square Shells]\label{prop:order4}
+Let $q \equiv 1 \pmod{8}$ be prime, let $Q \in \mathbb{F}_q^{\times}$ have multiplicative order $4$ (so $Q^2 = -1$ and $\chi_q(Q) = +1$), and let $P \in \mathbb{F}_q^{\times}$ be an inert-maximal parameter for $(q, Q)$ in the sense of Proposition~\ref{prop:general_Q}(1) (exact count $\varphi(q+1)$). Set $\Delta := P^2 - 4Q$, $C_r(y) := \chi_q(\Delta y^2 + 4Q^r)$ ($0 \le r < 4$), and define
+\[
+  B := \sum_{y \in \mathbb{F}_q} \sum_{0 \le r < s < 4} C_r(y) C_s(y),
+  \qquad
+  T := \sum_{y \in \mathbb{F}_q} \prod_{r=0}^{3} C_r(y).
+\]
+Write $a_q(C) := q + 1 - \#C(\mathbb{F}_q)$ for a smooth projective curve $C/\mathbb{F}_q$, and consider the smooth projective models
+\[
+  F : w^2 = t^4 - 1, \qquad G : w^2 = t^5 - t,
+\]
+together with the fixed elliptic curves over $\mathbb{Q}$:
+\[
+  E_1 : w^2 = x^3 - x, \qquad
+  E_2 : w^2 = u^3 + 4u^2 + 2u, \qquad
+  E^{(4)} : w^2 = u^3 + 2u^2 + 2u.
+\]
+Then:
+\begin{enumerate}
+  \item The correlation sums $B$ and $T$ depend only on $q$ and satisfy
+  \begin{equation}\label{eq:d4_BT}
+    B = -6 + 4 a_q(\mathcal{L}_Q) + 2 a_q(E_1),
+    \qquad
+    T = -1 - a_q(F) + a_q(G),
+  \end{equation}
+  where moreover $a_q(F) = a_q(E_1)$, $a_q(\mathcal{L}_Q) = \chi_q(1 + Q)\,a_q(E^{(4)})$ (independent of the choice of $Q \in \{\pm i\}$), and $a_q(G) = 2(-1)^{(q-1)/8} a_q(E_2)$.
+  \item All odd strata vanish ($N_1 = N_3 = N_5 = N_7 = 0$), and the even strata are given by
+  \begin{align}
+    N_0 &= \frac{q + B + T - 8}{16}, & N_8 &= N_0 + 1, \label{eq:d4_N0_N8}\\
+    N_2 &= N_6 = \frac{q - T}{4}, & N_4 &= \frac{3q - B + 3T}{8}, \label{eq:d4_N2_N4}
+  \end{align}
+  with image cardinality $|\operatorname{Im}\Phi_{P,Q}| = (15q + 8 - B - T)/16$. In particular, $\Phi_{P,Q}$ is surjective onto $\mathbb{F}_q$ ($N_0 = 0$) if and only if $q \in \{17, 41, 73\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $q \equiv 1 \pmod{8}$, both $-1$ and $Q$ are nonzero squares in $\mathbb{F}_q^{\times}$ (as $Q$ has order $4 \mid (q-1)/2$), while $\chi_q(\Delta) = -1$. Thus $\Delta y^2 + 4Q^r = 0$ has no solution in $\mathbb{F}_q$ for any $0 \le r < 4$, so $C_r(y) \in \{\pm 1\}$ for all $y \in \mathbb{F}_q$ and $m_{q,P,Q}(y) = 4 + \sum_{r=0}^{3} C_r(y) \in \{0, 2, 4, 6, 8\}$; hence all odd strata vanish. By Lemma~\ref{lem:reciprocity}(2), $N_8 = N_0 + 1$ and $N_6 = N_2$.
+
+(1) Among the six unordered pairs $\{r, s\} \subset \{0, 1, 2, 3\}$, two are opposite ($Q^{s-r} = -1$) and four are adjacent ($Q^{s-r} \in \{Q, Q^{-1}\}$). By Proposition~\ref{prop:general_Q}(3) (using $\chi_q(Q) = +1$), each opposite pair contributes $S_{r,r+2}(q) = -1 + a_q(\mathcal{L}_{-1}) = -1 + a_q(E_1)$ (since $\mathcal{L}_{-1} : w^2 = x(x+1)(x-1) = x^3 - x$ coincides with $E_1$). Each adjacent pair contributes $-1 + a_q(\mathcal{L}_Q)$ or $-1 + a_q(\mathcal{L}_{Q^{-1}})$. To compare the latter traces, make the substitution $x = Q^{-1} u$ in $\mathcal{L}_{Q^{-1}}$:
+\[
+  x(x+1)(x+Q^{-1})
+  = Q^{-3} u(u + Q)(u + 1)
+  = Q\,u(u + 1)(u + Q),
+\]
+since $Q^4 = 1$. As $\chi_q(Q) = +1$, the corresponding character sums are equal, and hence $a_q(\mathcal{L}_{Q^{-1}}) = a_q(\mathcal{L}_Q)$. Summing over all six pairs proves the formula for $B$ in~\eqref{eq:d4_BT}. Furthermore, substituting $x = \frac{1+Q}{2} u$ in $\mathcal{L}_Q$ and using $(1+Q)^2 = 2Q$ yields
+\[
+  x(x+1)(x+Q) = \left(\frac{1+Q}{2}\right)^3 u(u^2 + 2u + 2),
+\]
+and since $\chi_q(2) = +1$, we obtain $a_q(\mathcal{L}_Q) = \chi_q(1 + Q)\,a_q(E^{(4)})$ (independent of $Q \mapsto -Q$, because $1 - Q = -Q(1 + Q)$ and $\chi_q(-Q) = +1$).
+
+For $T$, set $t := \Delta y^2 / 4$. Since $\chi_q(\Delta) = -1$, each $t \in \mathbb{F}_q$ has $1 - \chi_q(t)$ preimages $y \in \mathbb{F}_q$ (including $t = 0$). Using $\prod_{r=0}^{3}(t + Q^r) = t^4 - 1$, we obtain
+\[
+  T = \sum_{t \in \mathbb{F}_q} \bigl(1 - \chi_q(t)\bigr)\chi_q(t^4 - 1)
+    = \sum_{t \in \mathbb{F}_q} \chi_q(t^4 - 1) - \sum_{t \in \mathbb{F}_q} \chi_q(t^5 - t).
+\]
+The smooth projective model $F : w^2 = t^4 - 1$ has two $\mathbb{F}_q$-rational points at infinity (as the leading coefficient $1$ is a square), so $\#F(\mathbb{F}_q) = q + 2 + \sum_t \chi_q(t^4 - 1)$ and hence $\sum_t \chi_q(t^4 - 1) = -1 - a_q(F)$. The odd-degree model $G : w^2 = t^5 - t$ has one rational point at infinity, so $\sum_t \chi_q(t^5 - t) = -a_q(G)$. Combining the two sums gives $T = -1 - a_q(F) + a_q(G)$. Grouping $\sum_t \chi_q(t^4 - 1)$ via $u = t^2$ gives $\sum_u (1 + \chi_q(u))\chi_q(u^2 - 1) = -1 - a_q(E_1)$, so $a_q(F) = a_q(E_1)$.
+
+To evaluate $a_q(G)$, pick a primitive $8$-th root of unity $\zeta \in \mathbb{F}_q^{\times}$ ($\zeta^4 = -1$, so $\chi_q(\zeta) = \zeta^{(q-1)/2} = (-1)^{(q-1)/8}$). Substituting $t = \zeta s$ yields $t^5 - t = -\zeta s(s^4 + 1)$, whence
+\[
+  a_q(G) = -(-1)^{(q-1)/8} \sum_{s \in \mathbb{F}_q} \chi_q\bigl(s(s^4 + 1)\bigr).
+\]
+For $s \in \mathbb{F}_q \setminus \{0, -1\}$, putting $x := s + s^{-1} \neq -2$ yields the polynomial identity
+\[
+  (s + 1)^2 s(s^4 + 1) = s^4 (x + 2)(x^2 - 2),
+\]
+so $\chi_q\bigl(s(s^4 + 1)\bigr) = \chi_q\bigl((x + 2)(x^2 - 2)\bigr)$. Since each $x \in \mathbb{F}_q \setminus \{-2\}$ arises from $1 + \chi_q(x^2 - 4)$ values of $s \in \mathbb{F}_q \setminus \{0, -1\}$, we obtain
+\[
+  \sum_{s \in \mathbb{F}_q \setminus \{0, -1\}} \chi_q\bigl(s(s^4 + 1)\bigr)
+  = \sum_{x \neq -2} \chi_q\bigl((x + 2)(x^2 - 2)\bigr)
+  + \sum_{x \neq -2} \chi_q\bigl((x - 2)(x^2 - 2)\bigr).
+\]
+At $s = -1$, $\chi_q((-1)(1+1)) = \chi_q(-2) = +1$, which equals the missing $x = -2$ contribution $0 + \chi_q((-4)(2)) = \chi_q(-2) = +1$ on the right-hand side. Replacing $x \mapsto -x$ in the second sum (with $\chi_q(-1) = +1$) and setting $x = -u - 2$ gives
+\[
+  \sum_{s \in \mathbb{F}_q} \chi_q\bigl(s(s^4 + 1)\bigr)
+  = 2\sum_{x \in \mathbb{F}_q} \chi_q\bigl((x + 2)(x^2 - 2)\bigr)
+  = 2\sum_{u \in \mathbb{F}_q} \chi_q(u^3 + 4u^2 + 2u)
+  = -2 a_q(E_2),
+\]
+proving $a_q(G) = 2(-1)^{(q-1)/8} a_q(E_2)$.
+
+(2) Put $U := N_0 + N_8$, $V := N_2 + N_6$, and $W := N_4$. For any four signs $(c_0, c_1, c_2, c_3) \in \{\pm 1\}^4$ with sum $\sigma \in \{-4, -2, 0, 2, 4\}$, the elementary symmetric sums $\sum_{r<s} c_r c_s = (\sigma^2 - 4)/2$ and $\prod_{r=0}^{3} c_r$ take the constant values $(6, +1)$ on $U$ ($|\sigma| = 4$), $(0, -1)$ on $V$ ($|\sigma| = 2$), and $(-2, +1)$ on $W$ ($\sigma = 0$). Summing over $y \in \mathbb{F}_q$ gives the linear system
+\[
+  U + V + W = q, \qquad 6U - 2W = B, \qquad U - V + W = T.
+\]
+Solving for $(U, V, W)$ yields $V = (q - T)/2$, $U = (q + B + T)/8$, and $W = (3q - B + 3T)/8$. Substituting $U = 2N_0 + 1$ and $V = 2N_2$ yields~\eqref{eq:d4_N0_N8}--\eqref{eq:d4_N2_N4} and $|\operatorname{Im}\Phi_{P,Q}| = q - N_0$. Finally, inserting~\eqref{eq:d4_BT} and the elliptic-curve reductions of Part~(1) gives
+\[
+  16 N_0 = q - 15 + a_q(E_1) + 4\chi_q(1+Q)\,a_q(E^{(4)}) + 2(-1)^{(q-1)/8} a_q(E_2).
+\]
+By Hasse's bound on each of the three elliptic curves ($|a_q| \le 2\sqrt{q}$), we have $16 N_0 \ge q - 15 - 14\sqrt{q} = (\sqrt{q} - 15)(\sqrt{q} + 1) > 0$ for all $q > 225$. Direct evaluation on the eight primes $q \equiv 1 \pmod{8}$ with $q \le 225$ gives
+\[
+  (q, N_0) \in \bigl\{(17, 0),\, (41, 0),\, (73, 0),\, (89, 8),\, (97, 8),\, (113, 8),\, (137, 8),\, (193, 8)\bigr\},
+\]
+confirming that $N_0 = 0 \iff q \in \{17, 41, 73\}$.
+\end{proof}
+
+Notice that $E_2 : w^2 = u^3 + 4u^2 + 2u$ has $j(E_2) = 8000 = 20^3$ (complex multiplication by $\mathbb{Z}[\sqrt{-2}]$), while $E^{(4)} : w^2 = u^3 + 2u^2 + 2u$ has $j(E^{(4)}) = 128$, which is not among the thirteen rational CM $j$-invariants and is therefore non-CM over $\overline{\mathbb{Q}}$. We note a structural boundary in the moment hierarchy: after grouping by $t = y^2$, three-shell correlation products ($k = 3$) still reduce to sums of degree-$3$ and degree-$4$ polynomials in $t$ (genus~$1$), whereas hyperelliptic curves of genus $g \ge 2$ (degree $\ge 5$ in $t$) first arise at $k \ge 4$. At $d = 4$ ($q \equiv 1 \pmod{8}$), the Frobenius trace of $G : w^2 = t^5 - t$ reduces by elementary means to the single CM elliptic trace $a_q(E_2)$ as proved in Proposition~\ref{prop:order4}(1); for higher shell orders $d \ge 5$ and for the nonsquare order-$4$ case $q \equiv 5 \pmod{8}$, we do not obtain analogous closed-form stratifications in terms of traces of fixed elliptic curves (though~\eqref{eq:general_Q_m} remains an exact pointwise formula for $m_{q,P,Q}$).
+
+\begin{remark}[Symplectic Context]\label{rem:weil}
+Returning to $Q = -1$, in finite-field quantization of toral automorphisms~\cite{HannayBerry1980, Keating1991, KurlbergRudnick2000}, the symplectic two-step iterate $U_P^2 \in \mathrm{SL}_2(\mathbb{F}_q)$ generates a nonsplit maximal torus $T_P \subset \mathrm{SL}_2(\mathbb{F}_q)$ of order $q+1$, on which the $q$-dimensional Weil representation is multiplicity-free (missing only the quadratic character $\sigma_{T_P}$~\cite{Gerardin1977}), fixing its eigenbasis up to phases. Any quantum counterpart of the classical trace $a_q(E_1)$ lies outside the scope of the present paper.
+\end{remark}
+
+\appendix
+
+\section{Sign Conventions and Literature Comparison}\label{app:conventions}
+
+Because references on modular Lucas recurrences differ in the sign attached to the second parameter, Table~\ref{tab:conventions} summarizes the dictionary between our convention and the main sources cited in Sections~1--3. Table~\ref{tab:literature_comparison} compares the exact hypotheses, congruence branches, and outputs established in~\cite{Schinzel1990, Somer1990, Somer1996, SomerKrizek2015, SomerKrizek2016} with the results of the present paper.
+
+\begin{table}[htb]
+\centering
+\caption{Dictionary of recurrence conventions and notation across the literature.}
+\label{tab:conventions}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Source & Recurrence form & Discriminant & Family $u_{n+1} = Pu_n + u_{n-1}$ \\
+\midrule
+Present paper & $u_{n+1} = P u_n - Q u_{n-1}$ & $\Delta = P^2 - 4Q$ & $u(P, -1)$ ($Q = -1$) \\
+Somer--K\v{r}\'{\i}\v{z}ek~\cite{SomerKrizek2015} & $w_{n+2} = a w_{n+1} - b w_n$ & $D = a^2 - 4b$ & $u(a, -1)$ ($b = -1$) \\
+Somer~\cite{Somer1980, Somer1990, Somer1991, Somer1996} & $w_{n+2} = a w_{n+1} + b w_n$ & $D = a^2 + 4b$ & $u(a, 1)$ ($b = +1$) \\
+Somer--K\v{r}\'{\i}\v{z}ek~\cite{SomerKrizek2016, SomerKrizek2024} & $w_{n+2} = a w_{n+1} + b w_n$ & $D = a^2 + 4b$ & $u(a, 1)$ ($b = +1$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htb]
+\centering
+\caption{Comparison of hypotheses, congruence branches, and outputs for $u(P,-1)$ and multi-shell inert-maximal Lucas orbits modulo an odd prime $q$.}
+\label{tab:literature_comparison}
+\renewcommand{\arraystretch}{1.25}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{2.7cm}@{}}
+\toprule
+Source & Exact hypotheses \& branch & Output established & Reference \\
+\midrule
+Somer~\cite{Somer1990} & $u(P,-1)$, $\beta = 2$, $\rho = q+1$ ($q \equiv 3 \pmod{4}$) & Exact linear $|\operatorname{Im}\Phi_P| \in \{(3q+3)/4, (3q+7)/4\}$ and odd-multiplicity roots $\pm 2/\sqrt{-\Delta}$ & Thms.~7(vii)--(viii), 8(v); Lems.~12(ii), 15 \\
+Somer~\cite{Somer1990} & $u(P,-1)$, $\beta = 4$, $\rho = (q+1)/2$ ($q \equiv 1 \pmod{4}$) & Initial upper/lower bounds on $|\operatorname{Im}\Phi_P|$ in terms of $\rho$ (upper bound $q - 4$ open in one subcase) & Thm.~10(ii),(iv), p.~315 \\
+Schinzel~\cite{Schinzel1990} & $u(P,-1)$, $q > 7$, $q \nmid P\Delta$, $\pi \equiv 4 \pmod{8}$ ($q \equiv 1 \pmod{4}$) & Support of attained frequencies $S(q) = \{0, 2, 4\}$; incompleteness ($N_0 > 0$) for $q > 7$ & Thm. \& Cor.~1, p.~349 \\
+Somer~\cite{Somer1996} & $u(P,-1)$, $\beta = 4$, $\rho = (q+1)/2$, $q > 5$ ($q \equiv 1 \pmod{4}$) & Sharpened $O(q)$-wide bounds $4\lfloor(\rho+3)/4\rfloor + 1 \le |\operatorname{Im}\Phi_P| \le 2\rho - 1 - 4c_5$ & Remark, eq.~(31), p.~467 \\
+Somer--K\v{r}\'{\i}\v{z}ek~\cite{SomerKrizek2015} & Equal-period $u(P,-1)$ with equal nonzero $\chi_q(\Delta)$ & Identical residue distributions across admissible $P$ (these results do not give a closed form for $(N_0, N_2, N_4)$ when $q \equiv 1 \pmod{4}$) & Thm.~2.1; Cors.~5.3--5.4 \\
+Somer--K\v{r}\'{\i}\v{z}ek~\cite{SomerKrizek2016} & (a) Equal-period $u(P,-1)$, equal $\chi_q(\Delta)$; (b) $\beta=2$, $\rho=q+1$ ($q \equiv 3 \pmod{4}$) & (a) Multiplicative frequency transport across $P$; (b) full vector $(N_0,\dots,N_4)$ for $q \equiv 3 \pmod{4}$ & Thms.~2.1, 2.4(i)--(ii); Cors.~5.1--5.2 \\
+Present paper & Inert-maximal $Q=-1$ ($q \equiv 1 \pmod{4}$); $\operatorname{ord}(Q)=3$ ($q \equiv 1 \pmod{3}$); $\operatorname{ord}(Q)=4$ ($q \equiv 1 \pmod{8}$) & Exact closed-form vectors $(N_0,N_2,N_4)$ via $E_1$, $(N_0,\dots,N_6)$ via non-CM $E^{(3)}$, $(N_0,\dots,N_8)$ via $(E_1,E^{(4)},G/E_2)$, complete-image primes, and CM vs.\ Sato--Tate contrast & Thm.~\ref{thm:CM_main}(3b), Thm.~\ref{thm:order3}, Cor.~\ref{cor:sato_tate}, Prop.~\ref{prop:order4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section*{Declarations}
+
+\noindent\textbf{Data and Code Availability.}
+The complete, self-contained reproducibility package (release~\texttt{v1.0.0}) corresponding to Remark~\ref{rem:computational_record} is permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.25729176} (DOI~\texttt{10.5281/zenodo.25729176}). It contains:
+{\sloppy\begin{enumerate}
+  \item \emph{Verification software and unit tests:} the unified exact-arithmetic verifier \texttt{src/\allowbreak lucas\_\allowbreak orbit\_\allowbreak verifier.py} (SHA-256 prefix \texttt{2051bbf848ba}; supporting desktop GUI, interactive CLI, and headless CLI presets \texttt{quick}, \texttt{standard}, and \texttt{paper}, with automatic fallback from optional \texttt{Numba}/\texttt{NumPy} acceleration to the Python~3.10+ standard library) together with the unit test suite \texttt{tests/\allowbreak test\_\allowbreak lucas\_\allowbreak orbit\_\allowbreak verifier.py}.
+  \item \emph{Audit datasets and cryptographic manifests:} the machine-readable tables \texttt{data/\allowbreak worked\_\allowbreak examples\_\allowbreak table1.csv}, \texttt{data/\allowbreak q\_\allowbreak minus1\_\allowbreak audit.csv} ($1{,}228$ primes $3 \le q < 10{,}000$), \texttt{data/\allowbreak general\_\allowbreak q\_\allowbreak audit.csv} ($23$ primes $5 \le q < 100$), \texttt{data/\allowbreak order3\_\allowbreak audit.csv} ($148$ primes $q < 2{,}000$), \texttt{data/\allowbreak order4\_\allowbreak audit.csv} ($68$ primes $q < 2{,}000$), \texttt{data/\allowbreak fluctuation\_\allowbreak moments.csv}, and \texttt{data/\allowbreak theorem\_\allowbreak audit\_\allowbreak matrix.csv}, along with the protected multi-sheet workbook \texttt{data/\allowbreak lucas\_\allowbreak orbit\_\allowbreak audit.xlsx}, the spot-check witness certificate \texttt{data/\allowbreak spot\_\allowbreak check\_\allowbreak witnesses.json}, the full run certificate \texttt{data/\allowbreak verification\_\allowbreak report.json}, and standard \texttt{sha256sum -c} manifests (\texttt{data/\allowbreak SHA256SUMS.txt} and root \texttt{SHA256SUMS.txt}).
+\end{enumerate}}
+
+\medskip
+\noindent\textbf{Funding.}
+No funding was received for this work.
+
+\medskip
+\noindent\textbf{Conflict of Interest.}
+The author declares no competing interests.
+
+\medskip
+\noindent\textbf{Acknowledgements.}
+The author acknowledges the use of artificial intelligence (AI) tools for linguistic editing, organizational refinement, notation consistency, and \LaTeX{} assistance during the preparation of this manuscript. The author independently developed, verified, and assumes full responsibility for all mathematical statements, proofs, examples, citations, and computational checks presented herein.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,366 @@
+{
+  "application": "Inert-Maximal Lucas Orbit Verifier",
+  "version": "1.0.0",
+  "schema_version": "1.0.0",
+  "script": "lucas_orbit_verifier.py",
+  "script_sha256": "848b7bbf593c822d03bc0596539008e60736fdfaeac3ccdff17a87624d857832",
+  "timestamp_utc": "2026-12-28T22:06:31.144198+00:00",
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "workers_used": 8,
+  "acceleration_engine": "Numba 0.68.1 + NumPy 2.5.5",
+  "status": "PASS",
+  "errors": [],
+  "elapsed_seconds": 13.7144,
+  "stage_timings_seconds": {
+    "numba_warmup_s": 4.8667,
+    "stage0_worked_examples_s": 0.0018,
+    "stage1_q_minus1_s": 5.0103,
+    "stage2_general_q_s": 0.1291,
+    "stage3_order3_s": 0.0846,
+    "stage4_order4_s": 0.081,
+    "stage5_fluctuations_s": 0.0012,
+    "export_artifacts_s": 3.0322
+  },
+  "config": {
+    "preset": "paper",
+    "out_dir": "verification_output",
+    "workers": 0,
+    "use_numba": true,
+    "use_numpy": true,
+    "run_stage0": true,
+    "run_stage1": true,
+    "stage1_max_q": 10000,
+    "stage1_full_direct_max_q": 300,
+    "exhaustive_all_P": false,
+    "run_stage2": true,
+    "stage2_max_q": 100,
+    "run_stage3": true,
+    "stage3_max_q": 2000,
+    "stage3_full_direct_max_q": 300,
+    "run_stage4": true,
+    "stage4_full_orbit_max_q": 300,
+    "stage4_rep_orbit_max_q": 500,
+    "stage4_trace_max_q": 2000,
+    "run_stage5": true,
+    "export_excel": true,
+    "export_witnesses": true,
+    "quiet": false
+  },
+  "theorem_audit_matrix": [
+    {
+      "code": "Sec 1.1",
+      "paper_ref": "Section 1.1",
+      "title": "Binet rank-period ratio pi/rho = d*gcd(2,k) <= 2d",
+      "stage": "Stage 2",
+      "path_a_method": "Direct first-return (pi, rho) from recurrence",
+      "path_b_method": "Closed form (q+1)/gcd(2,k)",
+      "checks_passed": 1032,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "code": "Rem 1.1",
+      "paper_ref": "Remark 1.1",
+      "title": "Two-shell confinement v_n^2 - Delta*u_n^2 = 4(-1)^n",
+      "stage": "Stage 1",
+      "path_a_method": "Step-by-step orbit coordinate check",
+      "path_b_method": "Cassini norm shell equations",
+      "checks_passed": 16668,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "code": "Prop 1.3",
+      "paper_ref": "Proposition 1.3",
+      "title": "Admissible count phi(2(q+1))/2 & rank-scalar coset blocks",
+      "stage": "Stage 1",
+      "path_a_method": "Direct recurrence pi, rho, s, coset block eq. (2)",
+      "path_b_method": "Norm-torus order & block decomposition",
+      "checks_passed": 2456,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "code": "Lem 1.4",
+      "paper_ref": "Lemma 1.4",
+      "title": "Equivalence: inert-maximal iff rho_P(q) = rho_max(q)",
+      "stage": "Stage 1",
+      "path_a_method": "Exhaustive rank computation over ALL P in F_q",
+      "path_b_method": "Definition 1.2 inert-maximal set",
+      "checks_passed": 8273,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "code": "Thm 2.1",
+      "paper_ref": "Theorem 2.1",
+      "title": "Pointwise fiber multiplicity & exceptional roots",
+      "stage": "Stage 1",
+      "path_a_method": "Direct orbit histogram m(y) & odd-stratum roots",
+      "path_b_method": "2 + chi(Dy^2+4) + chi(Dy^2-4) & eq. (4)",
+      "checks_passed": 5736394,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "code": "Rem 2.2",
+      "paper_ref": "Remark 2.2",
+      "title": "Maximality proportion <= (q+1)/(2(q-1)) & power-of-2 equality",
+      "stage": "Stage 1",
+      "path_a_method": "Exact admissible count / (q-1)",
+      "path_b_method": "Euler bound & q+1 = 2^m equality",
+      "checks_passed": 1228,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "code": "Thm 2.3",
+      "paper_ref": "Theorem 2.3 & Rem 2.4",
+      "title": "Multiplicative dilation equivalence & c^{-1}<s> transport",
+      "stage": "Stage 1",
+      "path_a_method": "Compare direct histograms across admissible P_1, P_2",
+      "path_b_method": "m_{P2}(y) = m_{P1}(c*y), Delta_2 = c^2*Delta_1",
+      "checks_passed": 2149980,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "code": "Lem 3.1",
+      "paper_ref": "Lemma 3.1 & Rem 3.2",
+      "title": "Quadratic sums, quartic CM folding & Gauss a_q(E_1)=2a",
+      "stage": "Stage 1",
+      "path_a_method": "Direct character sums A_P, B_P, S_{4,P}(q)",
+      "path_b_method": "-1 + a_q(E_1) & Cornacchia primary q=a^2+b^2",
+      "checks_passed": 1228,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "code": "Thm 3.3",
+      "paper_ref": "Theorem 3.3 & Rem 3.4",
+      "title": "Exact (N_0..N_4), image size, ratio & 4-divisibility",
+      "stage": "Stage 1",
+      "path_a_method": "Direct stratum counts & |Im Phi_P|",
+      "path_b_method": "Eqs. (7)--(11), Hasse bound, 4|N_j (j<4)",
+      "checks_passed": 1228,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "code": "Cor 3.5",
+      "paper_ref": "Corollary 3.5",
+      "title": "Complete-image primes for Q=-1: q in {3, 5, 7}",
+      "stage": "Stage 1",
+      "path_a_method": "Direct N_0(q) == 0 check across all primes",
+      "path_b_method": "Exact classification {3, 5, 7}",
+      "checks_passed": 1228,
+      "status": "PASS",
+      "detail": "Confirmed N_0(q)=0 iff q in {3, 5, 7}"
+    },
+    {
+      "code": "Ex 3.7",
+      "paper_ref": "Example 3.7 / Table 1",
+      "title": "Worked multi-regime sets S_{j,P}(q) & rank-block audit",
+      "stage": "Stage 0",
+      "path_a_method": "Direct orbit level sets for q in {7,11,13,17}",
+      "path_b_method": "Exact published sets in Example 3.7 & Table 1",
+      "checks_passed": 11,
+      "status": "PASS",
+      "detail": "All 7 Table-1 / Example-3.7 pairs & caption sets matched"
+    },
+    {
+      "code": "Prop 4.1",
+      "paper_ref": "Proposition 4.1",
+      "title": "General-Q count, multi-shell m(y), dilation & cross-terms S_{r,s}",
+      "stage": "Stage 2",
+      "path_a_method": "Direct orbit histograms & direct cross-sums S_{r,s}",
+      "path_b_method": "phi(d(q+1))/(2phi(d)), eq. (14), eq. (15)",
+      "checks_passed": 1023853,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "code": "Lem 4.2",
+      "paper_ref": "Lemma 4.2",
+      "title": "Square-shell pointwise inversion reciprocity m(y)+m(4/(Dy))=2d",
+      "stage": "Stage 1--4",
+      "path_a_method": "Direct orbit & pointwise sum check for chi_q(Q)=+1",
+      "path_b_method": "m(0)=2d, N_{2d}=N_0+1, N_j=N_{2d-j}, 2|N_d",
+      "checks_passed": 1461,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "code": "Cor 4.3",
+      "paper_ref": "Corollary 4.3",
+      "title": "Subgroup K of order 2d invariance & 2d-divisibility",
+      "stage": "Stage 1--4",
+      "path_a_method": "Direct m(a*y)==m(y) for a in K & N_j mod 2d",
+      "path_b_method": "N_j == 0 (mod 2d) for j<2d, N_{2d}==1 (mod 2d)",
+      "checks_passed": 1529,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "code": "Thm 4.4",
+      "paper_ref": "Theorem 4.4 & Rem 4.5",
+      "title": "Order-3 stratification via non-CM E^{(3)}, torsion & {7,13,19}",
+      "stage": "Stage 3",
+      "path_a_method": "Direct recurrence orbits & Legendre curves L_Q, L_{Q^2}",
+      "path_b_method": "Eqs. (17)--(19), a_q(E^{(3)})==q+1 (mod 8)",
+      "checks_passed": 1966,
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "code": "Cor 4.6",
+      "paper_ref": "Corollary 4.6",
+      "title": "Empirical moment consistency: CM Arcsine vs Sato-Tate",
+      "stage": "Stage 5",
+      "path_a_method": "Sample moments E[X^2], E[X^4] over verified primes",
+      "path_b_method": "Arcsine (0.5, 0.375) vs Sato-Tate (0.25, 0.125)",
+      "checks_passed": 2133,
+      "status": "PASS",
+      "detail": "Bounded in [-1,1] & empirically consistent with limiting laws"
+    },
+    {
+      "code": "Prop 4.7",
+      "paper_ref": "Proposition 4.7",
+      "title": "Order-4 square shells (E_1, E^{(4)}, G/E_2), x=Q^{-1}u & {17,41,73}",
+      "stage": "Stage 4",
+      "path_a_method": "Direct orbits (1,308 full + 16 rep = 1,324) & curve counts",
+      "path_b_method": "Eqs. (22)--(24), trace reductions, {17,41,73}",
+      "checks_passed": 1392,
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "stage_summaries": {
+    "stage0_worked_examples": {
+      "cases_verified": 7
+    },
+    "stage1_q_minus1": {
+      "primes_tested": 1228,
+      "admissible_pairs_total": 2151208,
+      "direct_orbits_verified": 5420,
+      "exhaustive_all_P": false,
+      "complete_image_primes_d2": [
+        3,
+        5,
+        7
+      ]
+    },
+    "stage2_general_q": {
+      "primes_tested": 23,
+      "Q_values_tested": 1032,
+      "admissible_triples": 20867,
+      "square_Q_triples": 8555,
+      "cross_terms_verified": 27340010,
+      "direct_orbits_verified": 1395
+    },
+    "stage3_order3": {
+      "primes_tested": 148,
+      "primes_1mod12": 70,
+      "primes_7mod12": 78,
+      "admissible_triples_total": 61798,
+      "direct_orbits_verified": 1966,
+      "complete_image_primes_d3": [
+        7,
+        13,
+        19
+      ]
+    },
+    "stage4_order4": {
+      "primes_q1mod8_trace_verified": 68,
+      "primes_q1mod8_full_orbit_verified": 12,
+      "primes_q1mod8_rep_orbit_verified": 20,
+      "full_orbit_admissible_triples_verified": 1308,
+      "total_admissible_triples_enumerated_below_rep_max": 3804,
+      "total_direct_first_return_orbits_verified": 1324,
+      "complete_image_primes_d4": [
+        17,
+        41,
+        73
+      ]
+    },
+    "stage5_fluctuation_moments": [
+      {
+        "sample": "X_q^(2) on q == 1 (mod 4) [Arcsine law]",
+        "n_primes": 609,
+        "mean": -0.006707,
+        "min": -0.999778,
+        "max": 0.999788,
+        "E_X2": 0.493007,
+        "theory_E_X2": 0.5,
+        "abs_diff_E_X2": 0.006993,
+        "E_X4": 0.366506,
+        "theory_E_X4": 0.375,
+        "abs_diff_E_X4": 0.008494
+      },
+      {
+        "sample": "X_q^(2) on all odd primes [mu_CM = 0.5*delta_0 + 0.5*Arcsine]",
+        "n_primes": 1228,
+        "mean": 0.008263,
+        "min": -0.999778,
+        "max": 0.999788,
+        "E_X2": 0.245932,
+        "theory_E_X2": 0.25,
+        "abs_diff_E_X2": 0.004068,
+        "E_X4": 0.182082,
+        "theory_E_X4": 0.1875,
+        "abs_diff_E_X4": 0.005418
+      },
+      {
+        "sample": "X_q^(3) on q == 1 (mod 3) [Sato-Tate semicircle mu_ST]",
+        "n_primes": 148,
+        "mean": -0.014891,
+        "min": -0.975915,
+        "max": 0.915463,
+        "E_X2": 0.251431,
+        "theory_E_X2": 0.25,
+        "abs_diff_E_X2": 0.001431,
+        "E_X4": 0.124707,
+        "theory_E_X4": 0.125,
+        "abs_diff_E_X4": 0.000293
+      },
+      {
+        "sample": "X_q^(3) on q == 1 (mod 12) [Sato-Tate semicircle mu_ST]",
+        "n_primes": 70,
+        "mean": -0.058404,
+        "min": -0.975915,
+        "max": 0.91295,
+        "E_X2": 0.26245,
+        "theory_E_X2": 0.25,
+        "abs_diff_E_X2": 0.01245,
+        "E_X4": 0.133834,
+        "theory_E_X4": 0.125,
+        "abs_diff_E_X4": 0.008834
+      },
+      {
+        "sample": "X_q^(3) on q == 7 (mod 12) [Sato-Tate semicircle mu_ST]",
+        "n_primes": 78,
+        "mean": 0.02416,
+        "min": -0.940652,
+        "max": 0.915463,
+        "E_X2": 0.241542,
+        "theory_E_X2": 0.25,
+        "abs_diff_E_X2": 0.008458,
+        "E_X4": 0.116516,
+        "theory_E_X4": 0.125,
+        "abs_diff_E_X4": 0.008484
+      }
+    ]
+  },
+  "artifact_sha256": {
+    "worked_examples_table1.csv": "f5f744be3dc951c68235c5276015424761529d4a3d2fbc9e32a1d1a81b499d64",
+    "q_minus1_audit.csv": "eaba7e1dc50788044c811eb5bf02f77c4ad41e48875388419ab6eb48d03557e1",
+    "general_q_audit.csv": "1099b7e90f9a56c081525e9c4ad1535ec934f56eabedcf6c9b3a0a9cad923108",
+    "order3_audit.csv": "95b8267e81ad6c517f88ab208d990156bda3ef5ad2d5e46f8da72a57c686df06",
+    "order4_audit.csv": "d562922de11169c0e66789196a157024b6acb360f9adb2e8398581b74feb1e23",
+    "fluctuation_moments.csv": "6f817288861a44410fa0c21b07d3efebe2affc75a2878cefdd899b9a93097443",
+    "theorem_audit_matrix.csv": "6d3fc9818a2e17506075876f90b4b72ef0be8cbdc8dd510baf8e1bf9fbe44b15",
+    "spot_check_witnesses.json": "f1cc09fbd5fbbc4e3948e70c5dfba59320ec22cc0466f3744cdd5f9803b255b5",
+    "lucas_orbit_audit.xlsx": "194075778346bbdbba89eee06c9a1a98fbe7cc152203e7964e1de759ffb412bf"
+  }
+}
