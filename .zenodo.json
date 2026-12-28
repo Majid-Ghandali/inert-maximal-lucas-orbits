@@ -1,0 +1,31 @@
+{
+  "title": "Exact Multiplicity Distribution of Modular Lucas Orbits in the Inert-Maximal Regime: Elliptic Curve Traces, Multi-Shell Reciprocity, and Fluctuation Laws",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "1.0.0",
+  "doi": "10.5281/zenodo.25729176",
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Ghandali, Majid",
+      "affiliation": "Independent Researcher, Tehran, Iran",
+      "orcid": "0009-0001-1097-1770"
+    }
+  ],
+  "keywords": [
+    "Lucas sequences modulo primes",
+    "Fibonacci orbits",
+    "fiber multiplicity",
+    "Jacobsthal character sums",
+    "elliptic curve Frobenius traces",
+    "Sato-Tate distribution",
+    "inversion reciprocity",
+    "number theory",
+    "reproducible mathematics"
+  ],
+  "notes": "MSC 2020: 11B39, 11T24, 11L40, 11G20, 11G05, 37P25. Dual license: CC-BY-4.0 for manuscript and datasets; MIT License for Python verification software and unit tests.",
+  "description": "<p>Preprint manuscript and complete computational reproducibility package (release v1.0.0) for <em>Exact Multiplicity Distribution of Modular Lucas Orbits in the Inert-Maximal Regime: Elliptic Curve Traces, Multi-Shell Reciprocity, and Fluctuation Laws</em>.</p><p><strong>Mathematical Summary:</strong> We determine the exact residue multiplicity distribution of modular Lucas sequences u<sub>0</sub> = 0, u<sub>1</sub> = 1, u<sub>n+1</sub> = P u<sub>n</sub> &minus; Q u<sub>n&minus;1</sub> (mod q) (q &gt; 2 prime, P, Q &isin; F<sub>q</sub><sup>&times;</sup>) in the inert-maximal multi-shell regime where &Delta; = P<sup>2</sup> &minus; 4Q is a quadratic non-residue and the characteristic root attains maximal order d(q + 1) (d = ord(Q)). Using pointwise character formulas, square-shell inversion reciprocity m(y) + m(4/(&Delta;y)) = 2d, a free subgroup action of order 2d, and elliptic/hyperelliptic Frobenius traces, we resolve in closed form: (i) the three-shell non-CM regime d = 3 via E<sup>(3)</sup>: w<sup>2</sup> = x<sup>3</sup> &minus; x<sup>2</sup> + x (complete-image primes {7, 13, 19}); (ii) the four-square-shell regime d = 4, q &equiv; 1 (mod 8) via E<sub>1</sub>, E<sup>(4)</sup>, and G: w<sup>2</sup> = t<sup>5</sup> &minus; t (reducing to E<sub>2</sub>; complete-image primes {17, 41, 73}); and (iii) the Q = &minus;1 ordinary branch q &equiv; 1 (mod 4) via Gauss's CM curve E<sub>1</sub>: w<sup>2</sup> = x<sup>3</sup> &minus; x (complete-image primes {3, 5, 7}), establishing an unconditional CM Dirac&ndash;arcsine versus Sato&ndash;Tate semicircle fluctuation contrast.</p><p><strong>Contents:</strong> Compiled PDF and LaTeX source (<code>manuscript/</code>), unified exact-arithmetic Python 3.10+ verification suite with GUI/CLI, multiprocessing, and optional NumPy/Numba acceleration (<code>src/lucas_orbit_verifier.py</code>), unit test suite (<code>tests/test_lucas_orbit_verifier.py</code>), and audited CSV/JSON/Excel datasets with standard <code>sha256sum -c</code> manifests (<code>data/</code>).</p>"
+}

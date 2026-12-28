@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, software, or verification dataset, please cite it as below."
+title: "Exact Multiplicity Distribution of Modular Lucas Orbits in the Inert-Maximal Regime: Elliptic Curve Traces, Multi-Shell Reciprocity, and Fluctuation Laws"
+version: "1.0.0"
+date-released: "2026-12-28"
+doi: "10.5281/zenodo.25729176"
+url: "https://doi.org/10.5281/zenodo.25729176"
+type: article
+authors:
+  - family-names: "Ghandali"
+    given-names: "Majid"
+    orcid: "https://orcid.org/0009-0001-1097-1770"
+    email: "majid.ghandali@gmail.com"
+    affiliation: "Independent Researcher, Tehran, Iran"
+keywords:
+  - "Lucas sequences modulo primes"
+  - "Fibonacci orbits"
+  - "fiber multiplicity"
+  - "Jacobsthal character sums"
+  - "elliptic curve Frobenius traces"
+  - "Sato-Tate distribution"
+  - "inversion reciprocity"
+  - "reproducible computation"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  We determine the exact residue multiplicity distribution of modular Lucas
+  sequences u_0 = 0, u_1 = 1, u_{n+1} = P u_n - Q u_{n-1} (mod q) for odd
+  primes q and P, Q in F_q^x in the inert-maximal multi-shell regime. Combining
+  pointwise character formulas, square-shell inversion reciprocity, and a free
+  subgroup action of order 2d with elliptic and hyperelliptic curve Frobenius
+  traces resolves the Q = -1 (d = 2), order-3 (d = 3, non-CM curve E^(3)), and
+  four-square-shell (d = 4, q == 1 mod 8) regimes in closed form and yields an
+  unconditional CM Dirac-arcsine versus Sato-Tate semicircle fluctuation contrast.
+  This release archives the complete manuscript, LaTeX source, unified Python
+  verifier, unit tests, audit tables, and SHA-256 manifests.

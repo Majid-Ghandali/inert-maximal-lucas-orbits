@@ -1,0 +1,5 @@
+# Core verification runs on Python 3.10+ standard library with zero external dependencies.
+# Optional packages enable vectorized/JIT acceleration and styled Excel (.xlsx) output:
+numpy>=1.24
+numba>=0.58
+openpyxl>=3.1
