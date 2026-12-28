@@ -1,5 +1,10 @@
 # Exact Multiplicity Distribution of Modular Lucas Orbits in the Inert-Maximal Regime
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25729176.svg)](https://doi.org/10.5281/zenodo.25729176)
+[![CI Verification](https://github.com/YOUR_USERNAME/inert-maximal-lucas-orbits/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/inert-maximal-lucas-orbits/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT & CC BY 4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-green.svg)](LICENSE)
+
 **Author:** Majid Ghandali ([ORCID: 0009-0001-1097-1770](https://orcid.org/0009-0001-1097-1770))  
 **Release:** `v1.0.0` (2026-12-28)  
 **Zenodo Archive DOI:** [10.5281/zenodo.25729176](https://doi.org/10.5281/zenodo.25729176)  
