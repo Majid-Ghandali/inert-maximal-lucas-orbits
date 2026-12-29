@@ -1,0 +1,35 @@
+name: Verification Suite CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify dataset SHA-256 manifest
+        run: |
+          cd data
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Run pure-stdlib unit tests
+        run: python3 -m unittest -v tests/test_lucas_orbit_verifier.py
+
+      - name: Install optional NumPy and run kernel parity + quick audit
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install numpy
+          python3 src/lucas_orbit_verifier.py --verify-jit-kernels
+          python3 src/lucas_orbit_verifier.py --cli --preset quick --no-excel --out-dir ./ci_audit
+          cd ci_audit && sha256sum -c SHA256SUMS.txt
