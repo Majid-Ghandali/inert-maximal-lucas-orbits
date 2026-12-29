@@ -1,9 +1,9 @@
-# Master SHA-256 integrity manifest for inert-maximal-lucas-orbits v1.0.0 (DOI: 10.5281/zenodo.25729176)
+# SHA-256 integrity manifest for inert-maximal-lucas-orbits (v1.0.0, DOI: 10.5281/zenodo.25729176)
 # Verify with: sha256sum -c SHA256SUMS.txt
 d7fcdeae14a962b2619efddf59cf2da2ee68a98ae4c7b077c7b0608706083507  .zenodo.json
 1377c0a36135b9a64f3adfe7460e35ebab0a7de765b13482dbd172affe5cf1a4  CITATION.cff
 a4b035fb9c2e0cb997e5cd403579de27a240fcfa8457cf25b59a95a4859205b2  LICENSE
-b8e172784e7b8f6b6ebc440566286ed9f8dca10c7f4e5d4c8d232d3a89808964  README.md
+16b76125e6675cb6e1f2fc0765f8b4a61c7eb60eb55f2169e4dfb19268f8f92b  README.md
 6ac9c6e6f06ff50fce5c4248e27d278f5bdd93b1c47ee660a7b615dd03c345a1  data/SHA256SUMS.txt
 6f817288861a44410fa0c21b07d3efebe2affc75a2878cefdd899b9a93097443  data/fluctuation_moments.csv
 1099b7e90f9a56c081525e9c4ad1535ec934f56eabedcf6c9b3a0a9cad923108  data/general_q_audit.csv
@@ -19,7 +19,5 @@ e1136dae1334769ff05c60ed4674457deaacf624d29467a1f07bdb3a09da6c4f  manuscript/luc
 dc81ff3bed4ea3a5ef865ce74ac984ff40e49ba8f41e671992b2b927591b0011  manuscript/lucas_orbit_multiplicity.tex
 e600e4c9d170084239dde8a8b015708d60518aebbcecf4ca8474fe0118c86821  manuscript/references.bib
 5264fbe799078538531be8d29ad5c02f46bd7c71bf53fb214469d7cc1dea87cf  requirements.txt
-384f7ae7d5cd1e78895eca8a66f69dfd7d5697ea1ad78f51a2b28ac9557686a2  src/__pycache__/lucas_orbit_verifier.cpython-310.pyc
 2051bbf848ba7ce94af373184558d34cb79626c63e834520948ba0f57536eae6  src/lucas_orbit_verifier.py
-698f814b5aa23744022f4b9a5839015faec90b23e96596525047738af5b8d341  tests/__pycache__/test_lucas_orbit_verifier.cpython-310.pyc
 a1f5bb142f4121a45a5076fe43c7f68ea24b80fcee14dbc90f2fa0da2d45e70e  tests/test_lucas_orbit_verifier.py
