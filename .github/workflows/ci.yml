@@ -18,18 +18,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Verify dataset SHA-256 manifest
+      - name: Verify frozen dataset SHA-256 manifest
         run: |
           cd data
           sha256sum -c SHA256SUMS.txt
 
-      - name: Run pure-stdlib unit tests
-        run: python3 -m unittest -v tests/test_lucas_orbit_verifier.py
-
-      - name: Install optional NumPy and run kernel parity + quick audit
+      - name: Install optional NumPy and run unit tests + kernel parity
         run: |
-          python3 -m pip install --upgrade pip
-          pip install numpy
-          python3 src/lucas_orbit_verifier.py --verify-jit-kernels
-          python3 src/lucas_orbit_verifier.py --cli --preset quick --no-excel --out-dir ./ci_audit
+          python -m pip install --upgrade pip
+          python -m pip install numpy
+          python -m unittest -v tests/test_lucas_orbit_verifier.py
+          python src/lucas_orbit_verifier.py --verify-jit-kernels
+
+      - name: Run pure-stdlib CLI verification (zero-dependency check)
+        run: |
+          python src/lucas_orbit_verifier.py --cli --preset quick --no-numpy --no-numba --no-excel --out-dir ./ci_audit
           cd ci_audit && sha256sum -c SHA256SUMS.txt
